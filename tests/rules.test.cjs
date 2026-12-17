@@ -21,6 +21,7 @@ t('主视觉 可领取>选中', R.check('reward-card', ['claimable', 'selected']
 t('默认态', R.check('btn-primary', []).primary === 'default');
 t('R11 德语长文案溢出', R.check('btn-primary', [], { label: 'Claim reward and equip now', lang: 'de' }).issues.some(i => i.id === 'R11'));
 t('R11 中文短文案不溢出', !R.check('btn-primary', [], { label: '领取', lang: 'zh' }).issues.some(i => i.id === 'R11'));
+t('R11 不对无文案槽位报溢出', !R.check('item-slot', [], { label: 'Claim reward and equip now', lang: 'de' }).issues.some(i => i.id === 'R11'));
 t('中文字宽 16px/字', R.textWidth('领取奖励', 'zh') === 64);
 t('未知组件', !R.check('nope', []).ok);
 t('偶数间距检查', R.checkSpacing([8, 16, 24, 7]).map(x => x.ok).join() === 'true,true,true,false');

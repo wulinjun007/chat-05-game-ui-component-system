@@ -1,8 +1,10 @@
-# 对话 05｜游戏交互组件体系：「蓝晒组件图纸」— 完整报告
+# 对话 05｜游戏交互组件体系 CH-05：完整报告（首版正文 + 改版说明）
 
 在线页面：https://wulinjun007.github.io/chat-05-game-ui-component-system/  
 仓库：https://github.com/wulinjun007/chat-05-game-ui-component-system  
 来源对话：用户 Grok 对话「游戏交互组件体系设计」（导出于 /workspace/grok_chats/05.md）
+
+> **改版说明（2026-12-17 23:16 上海时间）**：首页已改为近黑底、组件实景预览的版本，完整报告移为本页；规则引擎修正了无文案槽位误报 R11 的问题，单测增至 29/29，交互测试扩至 24/24（新增组件目录、分类筛选、规则地图、参考系 4 项）。其余正文保留首版记录，最新验证见首页「验证」区与 `verify.md`。
 
 > 所有组件、配色、示例文案、插图均为本次原创；Grok 回复里的配色（#0F1C2E / #2EC4F0 / #F5A623 / #3DDC97 / #E74C3C）沿用为组件皮肤，来源：用户 Grok 对话，未独立核验其来历。价格、阈值标「建议值」，判断标「推断」。时间均为上海时间。
 
@@ -54,7 +56,7 @@
 | 4 | [chakra-ui/zag](https://github.com/chakra-ui/zag) | 5318 | MIT | 72e6b0d · 2026-12-16 00:16 | 30 / 22 / 17 / 10 | **79** | 源码或文档可见 | 框架无关的组件状态机，可借其 checkbox/tabs 状态定义 | 未试跑（Top3 之外） |
 | 5 | [tokens-studio/figma-plugin](https://github.com/tokens-studio/figma-plugin) | 1639 | MIT | 91e9d6c · 2026-12-14 15:55 | 32 / 26 / 10 / 10 | **78** | 源码或文档可见 | Figma 内维护 token 并同步 Git，设计侧入口 | 需要 Figma 账号，未试跑 |
 | 6 | [storybookjs/storybook](https://github.com/storybookjs/storybook) | 91973 | MIT | 046e175 · 2026-12-16 23:48 | 28 / 24 / 15 / 10 | **77** | 官方演示可见 | 组件 × 状态的可视目录，适合做交付样板 | 体量大，未在本次试跑 |
-| 7 | [microsoft/playwright](https://github.com/microsoft/playwright) | 102705 | Apache-2.0 | d4b2d94 · 2026-12-17 09:43 | 26 / 20 / 20 / 10 | **76** | 实测通过 | 截图对比做状态矩阵视觉回归 | 本站 20 项 UI 测试与截图均用 npm playwright 1.59 跑通（见 #verify） |
+| 7 | [microsoft/playwright](https://github.com/microsoft/playwright) | 102705 | Apache-2.0 | d4b2d94 · 2026-12-17 09:43 | 26 / 20 / 20 / 10 | **76** | 实测通过 | 截图对比做状态矩阵视觉回归 | 首版 20 项、改版后 24 项 UI 测试与截图均用 Playwright 跑通（见 #verify） |
 | 8 | [i18next/i18next](https://github.com/i18next/i18next) | 8673 | MIT | cd57779 · 2026-12-15 23:28 | 28 / 22 / 15 / 10 | **75** | 源码或文档可见 | 运行时多语言与复数、插值 | 未试跑 |
 | 9 | [adobe/react-spectrum](https://github.com/adobe/react-spectrum) | 16143 | Apache-2.0 | 1f14b1a · 2026-12-17 11:13 | 28 / 20 / 16 / 10 | **74** | 官方演示可见 | React Aria 的焦点、键盘、无障碍行为可参考 | 未试跑 |
 | 10 | [mikke89/RmlUi](https://github.com/mikke89/RmlUi) | 4742 | MIT | 8f77290 · 2026-12-13 07:55 | 30 / 18 / 14 / 10 | **72** | 源码或文档可见 | 游戏内 HTML/CSS 式 UI 库，可落地到 C++ 引擎 | 需 C++ 构建，未试跑 |
@@ -261,17 +263,19 @@ node t1_style_dictionary.mjs && node t2_xstate.mjs && node t3_pseudo.mjs
 - **R3｜2026-12-17 14:44**：没有冲突时，结果行左边空出 52px，像缺了一个图标
 - **R4｜2026-12-17 14:52**：仓库卡上的大号总分压住了「36 / 40」等分项数字；三分支图里「人工退回」字样压在箭头上，起点箭头没有箭头头
 - **R5｜2026-12-17 14:55**：30 个组件表的「验收用例」一列每行都是同一句模板话（“给定 X 处于「加载」……所有间距为偶数 px”），读起来像批量生成
+- **R6｜2026-12-17 23:06**：物品槽等 10 个不显示文案的组件也被报 R11 溢出（“文案宽 64px 超出可用 56px”），属于误报；改为只对 16 个含可见文案的组件做 R11 检查，新增 1 条单测
+- **R7｜2026-12-17 23:16**：首页改为组件实景风格后，组件目录出现 2 个空槽、校验台说明文字折行、首屏报告正文过重；用 2 个跨列卡片补齐网格、压缩提示文案、把报告移到独立页，并用 6 档宽度截图复查
 
 <a id="verify"></a>
 ## 10 验证（#verify）
 
-更新于 2026-12-17 14:47 上海时间。本节只放验证结果，命令都可复制重跑。
+首版更新于 2026-12-17 14:47；改版后复测于 2026-12-17 23:16 上海时间。本节只放验证结果，命令都可复制重跑。
 
 | 项 | 结果 | 命令 / 证据 |
 |---|---|---|
-| 引擎单测 | 28 / 28 通过 | node tests/*.test.cjs → tests/unit_result.json |
-| 交互测试（本地） | 20 / 20 通过 | node tests/ui.cjs http://localhost:PORT/ → tests/ui_result.json |
-| 交互测试（线上） | 20 / 20 通过 | node tests/ui.cjs https://wulinjun007.github.io/chat-05-game-ui-component-system/ |
+| 引擎单测 | 29 / 29 通过 | node tests/rules.test.cjs → tests/unit_result.json |
+| 交互测试（本地） | 24 / 24 通过 | NODE_PATH=$(npm root -g) node tests/ui.cjs http://localhost:PORT/ → tests/ui_result.json |
+| 交互测试（线上） | 24 / 24 通过 | NODE_PATH=$(npm root -g) node tests/ui.cjs https://wulinjun007.github.io/chat-05-game-ui-component-system/ |
 | Top3 试跑 t1（style-dictionary） | 实测通过 | trials/t1_result.json |
 | Top3 试跑 t2（xstate） | 实测通过 | trials/t2_result.json |
 | Top3 试跑 t3（pseudo-localization） | 实测通过 | trials/t3_result.json |

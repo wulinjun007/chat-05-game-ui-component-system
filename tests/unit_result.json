@@ -1,6 +1,6 @@
 {
-  "pass": 28,
-  "total": 28,
+  "pass": 29,
+  "total": 29,
   "log": [
     "PASS 30 个组件",
     "PASS 组件 id 唯一",
@@ -22,6 +22,7 @@
     "PASS 默认态",
     "PASS R11 德语长文案溢出",
     "PASS R11 中文短文案不溢出",
+    "PASS R11 不对无文案槽位报溢出",
     "PASS 中文字宽 16px/字",
     "PASS 未知组件",
     "PASS 偶数间距检查",

@@ -1,50 +1,303 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>蓝晒组件图纸 · 游戏交互组件体系 | 对话 05</title>
-<meta name="description" content="30 个游戏高频组件、9 种状态、11 条组合规则，在线校验状态组合并生成验收用例。原创，MIT。">
-<link rel="stylesheet" href="styles.css"></head>
-<body><div class="sheet">
-<header class="titleblock">
-<div><b>游戏交互组件体系 · 蓝晒组件图纸</b>对话 05 · 1280×720 基准 · 偶数间距</div>
-<div>图号<b>CH-05</b></div><div>比例<b>1 : 1 @1280</b></div><div>出图<b>2026-12-17 14:47</b></div>
-</header>
-<nav class="toc"><a href="#tool">校验台</a><a href="#repos">仓库卡</a><a href="#doc">完整报告</a><a href="#verify">验证</a><a href="https://github.com/wulinjun007/chat-05-game-ui-component-system">源码</a></nav>
-<div class="hero">
-<figure><img src="media/hero-ai.svg" alt="蓝晒纸上的游戏组件线稿（AI 生成）" width="1400" height="788"><span class="tape" style="left:16px;bottom:16px">AI 生成 · 示意图</span></figure>
-<div class="copy">
-<h1>组件不难画，<em>状态组合</em>才难。</h1>
-<p>加载能不能叠不可用？已拥有和可领取同时为真算谁的？德语长三成按钮会不会炸？这套图纸把 30 个游戏高频组件的状态规则写成了能跑的代码，下面的校验台就是它。</p>
-<p style="font-size:14px">全部原创，不含任何公司内部组件或未授权素材。规则与代码 MIT 许可。</p>
-<div class="dims"><div><b>30</b>高频组件</div><div><b>9</b>状态</div><div><b>11</b>组合规则</div></div>
-</div></div>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>组件不难画，状态组合才难 · 游戏交互组件体系 CH-05</title>
+<meta name="description" content="30 个游戏高频组件、9 种状态、11 条组合规则。在线勾选状态，立刻看到冲突、主视觉优先级与可执行的验收用例。原创规则与代码，MIT。">
+<meta name="theme-color" content="#060607">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="组件不难画，状态组合才难 · 游戏交互组件体系 CH-05">
+<meta property="og:description" content="30 个组件、9 种状态、11 条规则的状态组合校验台；每个组件都有实景预览。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-<section class="block" id="tool">
-<h2 class="sec">状态组合校验台 <small>选组件 → 勾状态 → 看拦截与验收用例</small></h2>
-<div class="bench">
-<div class="pane">
-<h3>输入</h3>
-<label class="f" for="c-comp">组件</label><select id="c-comp"></select>
-<label class="f">同时出现的状态（划线 = 该组件不支持）</label><div class="states" id="c-states"></div>
-<label class="f" for="c-lang">语言（长度按膨胀系数估算，建议值）</label>
-<select id="c-lang"><option value="zh">中文</option><option value="en">English</option><option value="de">Deutsch ×1.35</option><option value="ar">العربية ×1.25 · RTL</option><option value="pseudo">伪本地化 ×1.4</option></select>
-<label class="f" for="c-label">按钮 / 标题文案（选外语时填英文源串，虚线框 = 译文预计多出的长度）</label><input type="text" id="c-label" maxlength="80">
-<label class="f" for="c-deadline">限时截止（服务器时间）</label>
-<select id="c-deadline"><option value="future">2 小时 15 分后</option><option value="none">未提供</option><option value="past">已过期</option></select>
-<div class="btns"><button data-preset="reward-card:owned,claimable">试：已拥有+可领取</button><button data-preset="btn-primary:loading,disabled">试：加载+不可用</button><button data-preset="item-slot:claimable,limited,selected,redDot">试：四层叠加</button><button id="c-reset">清空</button></div>
-</div>
-<div class="pane">
-<h3>1280×720 预览（组件放大 2× 查看）</h3>
-<div class="stage-wrap"><div class="ruler"><span>0</span><span>640</span><span>1280</span></div><div class="stage" id="c-stage"></div><div class="ruler"><span id="c-meta"></span></div></div>
-<div class="mini">
-<div><h3>偶数间距检查</h3><input type="text" id="c-sp" value="8, 16, 24, 30, 48"><div class="sp-row" id="c-sp-out"></div></div>
-<div><h3>设计变量（Style Dictionary 实际构建产物）</h3><pre class="tok">:root {
-  --color-bg: #0f1c2e;
-  --color-primary: #2ec4f0;
-  --color-accent: #f5a623;
-  --color-success: #3ddc97;
-  --color-danger: #e74c3c;
-  --color-text: #eef3f8;
-  --color-muted: #8a9bb0;
+<header class="site-header" id="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">组件体系</span>
+      <span class="brand-code mono">CH-05</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#overview">全貌</a>
+      <a href="#tool">校验台</a>
+      <a href="#components">组件</a>
+      <a href="#rules">规则</a>
+      <a href="#references">参考系</a>
+      <a href="#verify">验证</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-icon-link" href="report.html">报告</a>
+      <a class="nav-repo" href="https://github.com/wulinjun007/chat-05-game-ui-component-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源码">
+        <svg class="ic" aria-hidden="true"><use href="#i-github"></use></svg><span>源码</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>CH-05 · GAME UI COMPONENT SYSTEM</p>
+        <h1>组件不难画，<br><span class="h1-accent">状态组合</span>才难。</h1>
+        <p class="hero-lead">30 个游戏高频组件、9 种状态、11 条组合规则。勾选同时出现的状态，立刻看到冲突、主视觉优先级和可执行的验收用例。</p>
+        <p class="hero-note">加载能不能叠不可用？已拥有和可领取同时为真算谁的？德语长三成按钮会不会炸？这套体系把答案写成了能跑的代码。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tool">打开校验台 <svg class="ic" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+          <a class="btn btn-ghost" href="#components">浏览 30 个组件</a>
+          <a class="text-link" href="https://github.com/wulinjun007/chat-05-game-ui-component-system" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>高频组件</dt><dd class="mono">30</dd></div>
+          <div><dt>状态</dt><dd class="mono">9</dd></div>
+          <div><dt>组合规则</dt><dd class="mono">11</dd></div>
+          <div><dt>引擎单测</dt><dd class="mono">29</dd></div>
+        </dl>
+        <p class="hero-fineprint">原创规则与代码 · MIT 许可 · 价格与阈值标为建议值，判断标为推断</p>
+      </div>
+
+      <div class="hero-visual" aria-label="由真实渲染器生成的组件拼板">
+        <div class="hero-board">
+          <div class="board-top">
+            <span class="mono">1280 × 720 基准</span>
+            <span class="board-title">组件实景拼板</span>
+            <span class="board-live mono"><i aria-hidden="true"></i>6 个组件</span>
+          </div>
+          <div class="hero-bento">
+            <div class="hero-tile tile-reward" data-scene="reward" data-open="reward-card" role="button" tabindex="0" aria-label="在检查器中打开 奖励领取卡">
+              <span class="tile-label mono">01 / 奖励领取卡</span>
+            </div>
+            <div class="hero-tile tile-skills" data-scene="skills" data-open="skill-slot" role="button" tabindex="0" aria-label="在检查器中打开 技能槽">
+              <span class="tile-label mono">02 / 技能槽</span>
+            </div>
+            <div class="hero-tile tile-items" data-scene="items" data-open="item-slot" role="button" tabindex="0" aria-label="在检查器中打开 物品槽">
+              <span class="tile-label mono">03 / 物品槽</span>
+            </div>
+            <div class="hero-tile tile-quest" data-scene="quest" data-open="quest-item" role="button" tabindex="0" aria-label="在检查器中打开 任务追踪项">
+              <span class="tile-label mono">04 / 任务追踪项</span>
+            </div>
+            <div class="hero-tile tile-actions" data-scene="actions" data-open="btn-primary" role="button" tabindex="0" aria-label="在检查器中打开 主按钮">
+              <span class="tile-label mono">05 / 主按钮与开关</span>
+            </div>
+            <div class="hero-tile tile-progress" data-scene="progress" data-open="progress-ring" role="button" tabindex="0" aria-label="在检查器中打开 圆形进度">
+              <span class="tile-label mono">06 / 进度与倒计时</span>
+            </div>
+          </div>
+          <div class="board-foot">
+            <span class="legend"><i class="lg ok" aria-hidden="true"></i>通过</span>
+            <span class="legend"><i class="lg warn" aria-hidden="true"></i>提醒</span>
+            <span class="legend"><i class="lg bad" aria-hidden="true"></i>拦截</span>
+            <span class="board-hint">点任一组件，带着它进入校验台</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section overview" id="overview">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">SYSTEM AT A GLANCE</p>
+        <h2>先看全貌，再钻细节。</h2>
+        <p class="section-lead">这套体系只做三件事：把组件画全、把状态说清、把冲突拦在交付前。每张卡都能在页面里找到对应的可交互部分。</p>
+      </header>
+      <div class="bento">
+        <article class="ov-card ov-components" data-reveal>
+          <div class="ov-head"><span class="ov-kicker">组件覆盖</span><span class="ov-num mono">30</span></div>
+          <h3>30 个高频组件，分成 4 类</h3>
+          <p class="ov-desc">从基础输入到容器浮层，按一局游戏里的使用频率划分；每个组件都声明最大宽度、允许状态和内容字段。</p>
+          <ul class="cat-bars">
+            <li>
+              <span class="cat-ico" style="--c:#2ec4f0"><svg class="ic" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+              <span class="cat-name">基础交互</span>
+              <span class="cat-track"><i style="width:90%;--c:#2ec4f0"></i></span>
+              <b class="mono">09</b>
+            </li>
+            <li>
+              <span class="cat-ico" style="--c:#f5a623"><svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+              <span class="cat-name">状态与反馈</span>
+              <span class="cat-track"><i style="width:70%;--c:#f5a623"></i></span>
+              <b class="mono">07</b>
+            </li>
+            <li>
+              <span class="cat-ico" style="--c:#3ddc97"><svg class="ic" aria-hidden="true"><use href="#i-sword"></use></svg></span>
+              <span class="cat-name">游戏专用</span>
+              <span class="cat-track"><i style="width:60%;--c:#3ddc97"></i></span>
+              <b class="mono">06</b>
+            </li>
+            <li>
+              <span class="cat-ico" style="--c:#5e8bff"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <span class="cat-name">容器与浮层</span>
+              <span class="cat-track"><i style="width:80%;--c:#5e8bff"></i></span>
+              <b class="mono">08</b>
+            </li>
+          </ul>
+          <a class="ov-link" href="#components">看 30 个实景预览 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </article>
+
+        <article class="ov-card ov-states" data-reveal style="--d:1">
+          <div class="ov-head"><span class="ov-kicker">视觉优先级</span><span class="ov-num mono">9</span></div>
+          <h3>9 种状态，按优先级排队</h3>
+          <p class="ov-desc">多个状态同时为真时，排在前面的决定主视觉；规则引擎按同一顺序判定。</p>
+          <ol class="priority-list">
+            <li><span class="pr-rank mono">01</span><span class="pr-chip" style="--c:#ff453a"><svg class="ic" aria-hidden="true"><use href="#i-alert"></use></svg>错误</span></li>
+            <li><span class="pr-rank mono">02</span><span class="pr-chip" style="--c:#2ec4f0"><svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg>加载</span></li>
+            <li><span class="pr-rank mono">03</span><span class="pr-chip" style="--c:#8e8e93"><svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg>不可用</span></li>
+            <li><span class="pr-rank mono">04</span><span class="pr-chip" style="--c:#8e8e93"><svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>空内容</span></li>
+            <li><span class="pr-rank mono">05</span><span class="pr-chip" style="--c:#3ddc97"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>已拥有</span></li>
+            <li><span class="pr-rank mono">06</span><span class="pr-chip" style="--c:#f5a623"><svg class="ic" aria-hidden="true"><use href="#i-gift"></use></svg>可领取</span></li>
+            <li><span class="pr-rank mono">07</span><span class="pr-chip" style="--c:#f5a623"><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>限时</span></li>
+            <li><span class="pr-rank mono">08</span><span class="pr-chip" style="--c:#5e8bff"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>选中</span></li>
+            <li><span class="pr-rank mono">09</span><span class="pr-chip" style="--c:#ff453a"><svg class="ic" aria-hidden="true"><use href="#i-bell"></use></svg>红点</span></li>
+          </ol>
+        </article>
+
+        <article class="ov-card ov-lang" data-reveal>
+          <div class="ov-head"><span class="ov-kicker">长度压力测试</span><span class="ov-num mono">5</span></div>
+          <h3>5 种语言，先量长度再排版</h3>
+          <p class="ov-desc">按钮宽 240px、可用 208px；译文超出就触发 R11，而不是等上线后被截断。</p>
+          <div class="lang-bars">
+            <div class="lang-row"><span class="lang-name">中文</span><span class="lang-track"><i style="width:71.4%;--c:#8e8e93"></i></span><span class="lang-val mono">×1.00</span></div>
+            <div class="lang-row"><span class="lang-name">English</span><span class="lang-track"><i style="width:71.4%;--c:#8e8e93"></i></span><span class="lang-val mono">×1.00</span></div>
+            <div class="lang-row"><span class="lang-name">Deutsch</span><span class="lang-track"><i style="width:96.4%;--c:#2ec4f0"></i></span><span class="lang-val mono">×1.35</span></div>
+            <div class="lang-row"><span class="lang-name">العربية</span><span class="lang-track"><i style="width:89.3%;--c:#f5a623"></i></span><span class="lang-val mono">×1.25 · RTL</span></div>
+            <div class="lang-row"><span class="lang-name">伪本地化</span><span class="lang-track"><i style="width:100%;--c:#ff453a"></i></span><span class="lang-val mono">×1.40</span></div>
+          </div>
+          <p class="ov-foot">系数为经验建议值；伪本地化上限来自 t3 实测。</p>
+        </article>
+
+        <article class="ov-card ov-grid" data-reveal style="--d:1">
+          <div class="ov-head"><span class="ov-kicker">空间与变量</span><span class="ov-num mono">17</span></div>
+          <h3>8px 网格，偶数间距</h3>
+          <div class="space-scale" aria-hidden="true">
+            <span style="--w:8px"><i></i><b class="mono">8</b></span>
+            <span style="--w:16px"><i></i><b class="mono">16</b></span>
+            <span style="--w:24px"><i></i><b class="mono">24</b></span>
+            <span style="--w:32px"><i></i><b class="mono">32</b></span>
+            <span style="--w:48px"><i></i><b class="mono">48</b></span>
+          </div>
+          <div class="token-dots" aria-label="7 个颜色变量">
+            <i style="--c:#0F1C2E" title="bg #0F1C2E"></i>
+            <i style="--c:#2EC4F0" title="primary #2EC4F0"></i>
+            <i style="--c:#F5A623" title="accent #F5A623"></i>
+            <i style="--c:#3DDC97" title="success #3DDC97"></i>
+            <i style="--c:#E74C3C" title="danger #E74C3C"></i>
+            <i style="--c:#EEF3F8" title="text #EEF3F8"></i>
+            <i style="--c:#8A9BB0" title="muted #8A9BB0"></i>
+          </div>
+          <p class="ov-desc">7 个颜色、5 档间距、2 档圆角、3 档字号，合计 17 个变量；Style Dictionary 实际构建出 CSS / JS / JSON。</p>
+        </article>
+
+        <article class="ov-card ov-rules" data-reveal style="--d:2">
+          <div class="ov-head"><span class="ov-kicker">规则密度</span><span class="ov-num mono">11</span></div>
+          <h3>11 条规则，每条都给出改法</h3>
+          <div class="rule-math" aria-label="7 条拦截加 4 条提醒">
+            <span class="rm-block is-bad"><b class="mono">7</b><span>拦截</span></span>
+            <span class="rm-plus" aria-hidden="true">+</span>
+            <span class="rm-block is-warn"><b class="mono">4</b><span>提醒</span></span>
+          </div>
+          <p class="ov-desc">8 条状态互斥规则 + 3 条内容与文案规则。不是只报错误码，而是说明为什么错、应该怎么改。</p>
+          <a class="ov-link" href="#rules">打开规则地图 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tool-section" id="tool">
+    <div class="container">
+      <header class="section-head split" data-reveal>
+        <div>
+          <p class="eyebrow">LIVE VALIDATOR</p>
+          <h2>状态组合校验台</h2>
+        </div>
+        <p class="section-lead">选组件 → 勾状态 → 看拦截与验收用例。判定结果来自 <code>lib/rules.js</code>；规则改动后，29 条单测会重跑。</p>
+      </header>
+
+      <div class="validator" data-reveal>
+        <div class="v-panel v-input">
+          <div class="v-panel-head"><span class="v-step mono">01</span><h3>选择组件与状态</h3></div>
+
+          <label class="f" for="c-comp">组件</label>
+          <div class="select-wrap">
+            <select id="c-comp"></select>
+            <svg class="ic select-arrow" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </div>
+
+          <div class="f-row">
+            <span class="f">同时出现的状态</span>
+            <span class="f-note">划线 = 不支持 · 可勾选看拦截</span>
+          </div>
+          <div class="states" id="c-states"></div>
+
+          <label class="f" for="c-lang">语言 <span>长度按膨胀系数估算 · 建议值</span></label>
+          <div class="select-wrap">
+            <select id="c-lang">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+              <option value="de">Deutsch ×1.35</option>
+              <option value="ar">العربية ×1.25 · RTL</option>
+              <option value="pseudo">伪本地化 ×1.4</option>
+            </select>
+            <svg class="ic select-arrow" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </div>
+
+          <label class="f" for="c-label">按钮 / 标题文案 <span>外语填英文源串 · 虚线示超出</span></label>
+          <input type="text" id="c-label" maxlength="80" autocomplete="off" spellcheck="false">
+
+          <label class="f" for="c-deadline">限时截止（服务器时间）</label>
+          <div class="select-wrap">
+            <select id="c-deadline">
+              <option value="future">2 小时 15 分后</option>
+              <option value="none">未提供</option>
+              <option value="past">已过期</option>
+            </select>
+            <svg class="ic select-arrow" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </div>
+
+          <div class="f-row preset-row-label"><span class="f">快速试一组</span></div>
+          <div class="presets">
+            <button type="button" class="preset" data-preset="reward-card:owned,claimable">已拥有 + 可领取</button>
+            <button type="button" class="preset" data-preset="btn-primary:loading,disabled">加载 + 不可用</button>
+            <button type="button" class="preset" data-preset="item-slot:claimable,limited,selected,redDot">四层叠加</button>
+            <button type="button" class="preset preset-clear" id="c-reset">清空状态</button>
+          </div>
+        </div>
+
+        <div class="v-panel v-preview">
+          <div class="v-panel-head"><span class="v-step mono">02</span><h3>1280×720 预览</h3><span class="v-badge">自动适配倍率</span></div>
+          <div class="stage-wrap">
+            <div class="stage" id="c-stage"></div>
+          </div>
+          <p class="stage-meta mono" id="c-meta"></p>
+
+          <div class="mini-grid">
+            <div class="mini-card">
+              <div class="mini-head"><h4>偶数间距检查</h4><span class="mono">px</span></div>
+              <input type="text" id="c-sp" value="8, 16, 24, 30, 48" aria-label="输入用逗号分隔的间距值">
+              <div class="sp-row" id="c-sp-out"></div>
+            </div>
+            <details class="mini-card tokens">
+              <summary><span class="mini-title">设计变量</span><span class="mono">17 个</span><svg class="ic sum-arrow" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+              <div class="swatches" aria-hidden="true">
+                <i style="--c:#0F1C2E" title="bg"></i><i style="--c:#2EC4F0" title="primary"></i><i style="--c:#F5A623" title="accent"></i><i style="--c:#3DDC97" title="success"></i><i style="--c:#E74C3C" title="danger"></i><i style="--c:#EEF3F8" title="text"></i><i style="--c:#8A9BB0" title="muted"></i>
+              </div>
+              <button type="button" class="tiny-btn" id="tok-copy">复制 CSS 变量</button>
+              <pre class="tok"><code id="token-css">:root {
+  --color-bg: #0F1C2E;
+  --color-primary: #2EC4F0;
+  --color-accent: #F5A623;
+  --color-success: #3DDC97;
+  --color-danger: #E74C3C;
+  --color-text: #EEF3F8;
+  --color-muted: #8A9BB0;
   --space-xs: 8px;
   --space-sm: 16px;
   --space-md: 24px;
@@ -55,1159 +308,277 @@
   --font-title: 24px;
   --font-body: 16px;
   --font-label: 12px;
-}</pre></div>
-</div>
-</div>
-<div class="pane">
-<h3>判定</h3>
-<div id="c-verdict" class="verdict">—</div>
-<ul class="iss" id="c-iss"></ul>
-<h3>自动生成的验收用例</h3>
-<ol class="ac" id="c-ac"></ol>
-<div class="btns"><button id="c-copy">复制用例</button><button id="c-json">导出组件 JSON</button></div>
-</div>
-</div>
-</section>
+}</code></pre>
+            </details>
+          </div>
+        </div>
 
-<section class="block" id="repos">
-<h2 class="sec">仓库卡 <small>13 个真实仓库 · 2026-12-17 14:24 上海时间核验 · 分数为推断</small></h2>
-<div class="repos"><figure><img src="media/repos/01.svg" alt="style-dictionary/style-dictionary 评分卡" loading="lazy" width="600" height="340"><figcaption>#1 style-dictionary/style-dictionary · 实测通过</figcaption></figure><figure><img src="media/repos/02.svg" alt="statelyai/xstate 评分卡" loading="lazy" width="600" height="340"><figcaption>#2 statelyai/xstate · 实测通过</figcaption></figure><figure><img src="media/repos/03.svg" alt="tryggvigy/pseudo-localization 评分卡" loading="lazy" width="600" height="340"><figcaption>#3 tryggvigy/pseudo-localization · 实测通过</figcaption></figure><figure><img src="media/repos/04.svg" alt="chakra-ui/zag 评分卡" loading="lazy" width="600" height="340"><figcaption>#4 chakra-ui/zag · 源码或文档可见</figcaption></figure><figure><img src="media/repos/05.svg" alt="tokens-studio/figma-plugin 评分卡" loading="lazy" width="600" height="340"><figcaption>#5 tokens-studio/figma-plugin · 源码或文档可见</figcaption></figure><figure><img src="media/repos/06.svg" alt="storybookjs/storybook 评分卡" loading="lazy" width="600" height="340"><figcaption>#6 storybookjs/storybook · 官方演示可见</figcaption></figure><figure><img src="media/repos/07.svg" alt="microsoft/playwright 评分卡" loading="lazy" width="600" height="340"><figcaption>#7 microsoft/playwright · 实测通过</figcaption></figure><figure><img src="media/repos/08.svg" alt="i18next/i18next 评分卡" loading="lazy" width="600" height="340"><figcaption>#8 i18next/i18next · 源码或文档可见</figcaption></figure><figure><img src="media/repos/09.svg" alt="adobe/react-spectrum 评分卡" loading="lazy" width="600" height="340"><figcaption>#9 adobe/react-spectrum · 官方演示可见</figcaption></figure><figure><img src="media/repos/10.svg" alt="mikke89/RmlUi 评分卡" loading="lazy" width="600" height="340"><figcaption>#10 mikke89/RmlUi · 源码或文档可见</figcaption></figure><figure><img src="media/repos/11.svg" alt="radix-ui/primitives 评分卡" loading="lazy" width="600" height="340"><figcaption>#11 radix-ui/primitives · 官方演示可见</figcaption></figure><figure><img src="media/repos/12.svg" alt="design-tokens/community-group 评分卡" loading="lazy" width="600" height="340"><figcaption>#12 design-tokens/community-group · 源码或文档可见</figcaption></figure><figure><img src="media/repos/13.svg" alt="ocornut/imgui 评分卡" loading="lazy" width="600" height="340"><figcaption>#13 ocornut/imgui · 源码或文档可见</figcaption></figure></div>
-<figure style="margin:24px 0 0;border:1px solid var(--line)"><img src="media/sketch-ai.svg" alt="奖励领取流程手绘草图（AI 生成）" style="display:block;width:100%" width="1000" height="750"><figcaption style="font:12px var(--mono);color:var(--dim);padding:6px 8px">AI 生成 · 奖励领取流程草图示意。真实规则以上方校验台与 media/branches.svg 为准。</figcaption></figure>
-</section>
+        <div class="v-panel v-result">
+          <div class="v-panel-head"><span class="v-step mono">03</span><h3>判定与验收用例</h3></div>
+          <div id="c-verdict" class="verdict">—</div>
+          <ul class="iss" id="c-iss"></ul>
+          <div class="ac-head"><h4>自动生成的验收用例</h4><span class="mono" id="ac-count">—</span></div>
+          <ol class="ac" id="c-ac"></ol>
+          <div class="result-actions">
+            <button type="button" class="btn-sm" id="c-copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>复制用例</button>
+            <button type="button" class="btn-sm" id="c-json"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>导出组件 JSON</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<article class="doc" id="doc"><p>在线页面：<a href="https://wulinjun007.github.io/chat-05-game-ui-component-system/">https://wulinjun007.github.io/chat-05-game-ui-component-system/</a><br>仓库：<a href="https://github.com/wulinjun007/chat-05-game-ui-component-system">https://github.com/wulinjun007/chat-05-game-ui-component-system</a><br>来源对话：用户 Grok 对话「游戏交互组件体系设计」（导出于 /workspace/grok_chats/05.md）</p>
-<blockquote>
-<p>所有组件、配色、示例文案、插图均为本次原创；Grok 回复里的配色（#0F1C2E / #2EC4F0 / #F5A623 / #3DDC97 / #E74C3C）沿用为组件皮肤，来源：用户 Grok 对话，未独立核验其来历。价格、阈值标「建议值」，判断标「推断」。时间均为上海时间。</p>
-</blockquote>
-<h2>01 需求重写</h2>
-<h3>专家 4 问</h3>
-<table>
-<thead>
-<tr>
-<th>问题</th>
-<th>回答</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>谁会为一套「游戏交互组件体系」付钱？</td>
-<td>三类人：没有专职 UI 的独立 / 小团队（3–15 人）游戏项目；接外包的 UI 工作室，要一套可复用的起步规范；准备作品集的游戏 / HMI 交互设计师，要证明自己会做“系统”而不只是画界面（推断）。</td>
-</tr>
-<tr>
-<td>免费 UI Kit 那么多，凭什么卖？</td>
-<td>免费 Kit 大多只画“好看的默认态”。真正耗时的是状态组合：加载能不能叠禁用、已拥有和可领取同时为真怎么办、德语长两成按钮炸不炸。能卖的是规则 + 验收用例 + 可校验工具，不是图（推断）。</td>
-</tr>
-<tr>
-<td>30 个组件做到什么程度才算可交付？</td>
-<td>每个组件要有：属性、允许状态、互斥规则、内容模型、异常处理、验收用例；外加设计变量（token）能导出成代码；多语言在 1280×720 下不跑版。本站校验台已覆盖规则与验收用例的自动生成。</td>
-</tr>
-<tr>
-<td>“全部原创”怎么证明？</td>
-<td>组件自己画、命名不用任何游戏或公司的专有名词、插图标「AI 生成」并保留提示词、保留创作过程记录（本仓 git 历史 + iterations/ROUND_LOG.md）。不拆、不描任何已上线游戏的界面。</td>
-</tr>
-</tbody></table>
-<h3>重写后的需求（①–⑤）</h3>
-<p>① 目标：做一套可单独售卖的「游戏交互组件体系」，核心卖点是状态规则可校验，而不是视觉皮肤。<br>② 范围：以 1280×720 为基准，间距只用偶数（8/16/24/32/48）；首批 30 个高频组件；9 种状态（加载、不可用、选中、红点、限时、已拥有、可领取、错误、空内容）；中 / 英 / 德 / 阿拉伯语（RTL）/ 伪本地化 5 种语言做长度测试。<br>③ 交付物：设计变量（DTCG 格式 tokens.json → CSS / JS / 扁平 JSON）、30 个组件说明、8 条互斥规则 + 3 条内容规则、自动生成的验收用例、奖励领取示例流程、使用教程，外加一个在线「状态组合校验台」。<br>④ 验收：组合规则单测 26 条全过；Style Dictionary 实际构建出 17 个变量且间距无奇数；状态机试跑三条分支（正常 / 超时 / 人工退回）与防连点全部符合；页面 HTTP 200。<br>⑤ 约束与不做：不使用任何公司内部组件或未授权素材；不承诺 Unity / UE 现成插件（只给 token 和规则，引擎接入另算）；不定价上架，价格只给建议值，由你决定是否售卖。</p>
-<h3>和 HMI 主线的关系</h3>
-<p>游戏里的“红点、限时、可领取”与座舱里的“告警等级、驾驶中禁用、OTA 可安装”是同一类问题：多个状态同时为真时，谁决定主视觉、谁必须被拦截。这套规则写法可以直接迁移成 HMI 告警优先级表，所以它既是商品，也是转岗作品集的一块（推断）。</p>
-<h2>02 年薪分层 AI 思维（全部为推断）</h2>
-<table>
-<thead>
-<tr>
-<th>层级</th>
-<th>怎么用 AI 做这件事</th>
-<th>评估闭环</th>
-<th>对抗检查</th>
-<th>目标函数</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>30–80w</td>
-<td>让 AI 批量出组件文案、状态说明、验收用例初稿，自己逐条改</td>
-<td>每个组件过一遍“状态 × 语言”清单，人工打勾</td>
-<td>让 AI 扮演“找茬 QA”列出 10 个边界组合</td>
-<td>交付时间 ↓，返工次数 ↓</td>
-</tr>
-<tr>
-<td>100–300w</td>
-<td>把规则写成可执行代码（本站 rules.js），AI 负责扩展组件、人负责规则</td>
-<td>单测 + 截图回归，每次改规则自动重跑</td>
-<td>随机生成状态组合（模糊测试），看规则是否漏拦</td>
-<td>规则覆盖率 × 下游实现一次通过率</td>
-</tr>
-<tr>
-<td>500w–千万</td>
-<td>做成“规范即产品”：token 管线 + 校验台 + Figma 插件 + 引擎主题包，多团队订阅</td>
-<td>按客户项目统计“状态类 bug 数”前后对比</td>
-<td>请外部团队用自己的游戏场景来破规则，付费征集反例</td>
-<td>客户项目里状态类缺陷下降比例、续费率</td>
-</tr>
-<tr>
-<td>上亿</td>
-<td>成为游戏 UI 的事实标准格式（类似 DTCG 之于 token），引擎厂商和工具链接入</td>
-<td>生态接入数、标准被引用数</td>
-<td>竞争标准出现时的迁移成本分析</td>
-<td>标准采用率 × 生态分成</td>
-</tr>
-</tbody></table>
-<p>注：层级只是思维方式的对照，不代表做这件事能挣到对应年薪。</p>
-<h2>03 GitHub 仓库核验</h2>
-<p>核验时间 2026-12-17 14:24 上海时间；通过 GitHub 连接器逐个读取仓库信息与最新提交，串行、间隔 ≥1.1 秒。GitHub 显示 NOASSERTION 的仓库另读了 LICENSE 原文。分数是我按本方向需要打的，属于推断。</p>
-<p>权重：适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10。</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>仓库</th>
-<th>★</th>
-<th>许可证</th>
-<th>最新提交（上海时间）</th>
-<th>适配/协同/追踪/维护</th>
-<th>总分</th>
-<th>标注</th>
-<th>用途</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td><a href="https://github.com/style-dictionary/style-dictionary">style-dictionary/style-dictionary</a></td>
-<td>4946</td>
-<td>Apache-2.0</td>
-<td>539ed7f · 2026-12-16 20:28</td>
-<td>36 / 24 / 14 / 10</td>
-<td><strong>84</strong></td>
-<td>实测通过</td>
-<td>设计变量单一来源 → CSS/JS/JSON/移动端多端产物</td>
-<td>t1：17 个变量构建成 CSS/ES6/扁平 JSON，间距全为偶数</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a href="https://github.com/statelyai/xstate">statelyai/xstate</a></td>
-<td>30661</td>
-<td>MIT</td>
-<td>3d47cfc · 2026-12-16 09:12</td>
-<td>33 / 22 / 18 / 10</td>
-<td><strong>83</strong></td>
-<td>实测通过</td>
-<td>把状态互斥写成状态机，非法组合在结构上就到不了</td>
-<td>t2：正常/超时/人工退回三路径与防连点全部按预期</td>
-</tr>
-<tr>
-<td>3</td>
-<td><a href="https://github.com/tryggvigy/pseudo-localization">tryggvigy/pseudo-localization</a></td>
-<td>141</td>
-<td>MIT</td>
-<td>5f87b7d · 2026-09-25 04:47</td>
-<td>36 / 22 / 14 / 8</td>
-<td><strong>80</strong></td>
-<td>实测通过</td>
-<td>伪本地化快速暴露文案膨胀和硬编码</td>
-<td>t3：英文串膨胀最高 1.4 倍；发现中文源串不会被处理</td>
-</tr>
-<tr>
-<td>4</td>
-<td><a href="https://github.com/chakra-ui/zag">chakra-ui/zag</a></td>
-<td>5318</td>
-<td>MIT</td>
-<td>72e6b0d · 2026-12-16 00:16</td>
-<td>30 / 22 / 17 / 10</td>
-<td><strong>79</strong></td>
-<td>源码或文档可见</td>
-<td>框架无关的组件状态机，可借其 checkbox/tabs 状态定义</td>
-<td>未试跑（Top3 之外）</td>
-</tr>
-<tr>
-<td>5</td>
-<td><a href="https://github.com/tokens-studio/figma-plugin">tokens-studio/figma-plugin</a></td>
-<td>1639</td>
-<td>MIT</td>
-<td>91e9d6c · 2026-12-14 15:55</td>
-<td>32 / 26 / 10 / 10</td>
-<td><strong>78</strong></td>
-<td>源码或文档可见</td>
-<td>Figma 内维护 token 并同步 Git，设计侧入口</td>
-<td>需要 Figma 账号，未试跑</td>
-</tr>
-<tr>
-<td>6</td>
-<td><a href="https://github.com/storybookjs/storybook">storybookjs/storybook</a></td>
-<td>91973</td>
-<td>MIT</td>
-<td>046e175 · 2026-12-16 23:48</td>
-<td>28 / 24 / 15 / 10</td>
-<td><strong>77</strong></td>
-<td>官方演示可见</td>
-<td>组件 × 状态的可视目录，适合做交付样板</td>
-<td>体量大，未在本次试跑</td>
-</tr>
-<tr>
-<td>7</td>
-<td><a href="https://github.com/microsoft/playwright">microsoft/playwright</a></td>
-<td>102705</td>
-<td>Apache-2.0</td>
-<td>d4b2d94 · 2026-12-17 09:43</td>
-<td>26 / 20 / 20 / 10</td>
-<td><strong>76</strong></td>
-<td>实测通过</td>
-<td>截图对比做状态矩阵视觉回归</td>
-<td>本站 20 项 UI 测试与截图均用 npm playwright 1.59 跑通（见 #verify）</td>
-</tr>
-<tr>
-<td>8</td>
-<td><a href="https://github.com/i18next/i18next">i18next/i18next</a></td>
-<td>8673</td>
-<td>MIT</td>
-<td>cd57779 · 2026-12-15 23:28</td>
-<td>28 / 22 / 15 / 10</td>
-<td><strong>75</strong></td>
-<td>源码或文档可见</td>
-<td>运行时多语言与复数、插值</td>
-<td>未试跑</td>
-</tr>
-<tr>
-<td>9</td>
-<td><a href="https://github.com/adobe/react-spectrum">adobe/react-spectrum</a></td>
-<td>16143</td>
-<td>Apache-2.0</td>
-<td>1f14b1a · 2026-12-17 11:13</td>
-<td>28 / 20 / 16 / 10</td>
-<td><strong>74</strong></td>
-<td>官方演示可见</td>
-<td>React Aria 的焦点、键盘、无障碍行为可参考</td>
-<td>未试跑</td>
-</tr>
-<tr>
-<td>10</td>
-<td><a href="https://github.com/mikke89/RmlUi">mikke89/RmlUi</a></td>
-<td>4742</td>
-<td>MIT</td>
-<td>8f77290 · 2026-12-13 07:55</td>
-<td>30 / 18 / 14 / 10</td>
-<td><strong>72</strong></td>
-<td>源码或文档可见</td>
-<td>游戏内 HTML/CSS 式 UI 库，可落地到 C++ 引擎</td>
-<td>需 C++ 构建，未试跑</td>
-</tr>
-<tr>
-<td>11</td>
-<td><a href="https://github.com/radix-ui/primitives">radix-ui/primitives</a></td>
-<td>19818</td>
-<td>MIT</td>
-<td>3c6720f · 2026-12-17 05:56</td>
-<td>26 / 20 / 15 / 10</td>
-<td><strong>71</strong></td>
-<td>官方演示可见</td>
-<td>无样式可访问组件，状态用 data-state 暴露</td>
-<td>未试跑</td>
-</tr>
-<tr>
-<td>12</td>
-<td><a href="https://github.com/design-tokens/community-group">design-tokens/community-group</a></td>
-<td>2207</td>
-<td>W3C 软件与文档许可</td>
-<td>882ebd6 · 2026-09-09 07:13</td>
-<td>30 / 24 / 8 / 8</td>
-<td><strong>70</strong></td>
-<td>源码或文档可见</td>
-<td>DTCG token 格式（$type/$value），本站 tokens.json 按此写</td>
-<td>许可为 W3C 软件与文档许可（GitHub 显示 NOASSERTION，已读 LICENSE.md）</td>
-</tr>
-<tr>
-<td>13</td>
-<td><a href="https://github.com/ocornut/imgui">ocornut/imgui</a></td>
-<td>77512</td>
-<td>MIT</td>
-<td>8dde375 · 2026-12-17 03:35</td>
-<td>22 / 14 / 14 / 10</td>
-<td><strong>60</strong></td>
-<td>源码或文档可见</td>
-<td>即时模式 UI，适合调试工具而非玩家界面</td>
-<td>未试跑</td>
-</tr>
-</tbody></table>
-<p>每仓一张图：见 media/repos/01.svg – 13.svg（页面「仓库卡」一节可直接看）。三分支图：media/branches.svg。</p>
-<p><img src="media/branches.svg" alt="三分支图"></p>
-<h3>Top3 试跑</h3>
-<p>试跑时间 2026-12-17 14:26 上海时间，环境 Node v24，命令都在 trials/ 下可复制重跑。</p>
-<table>
-<thead>
-<tr>
-<th>排名</th>
-<th>仓库</th>
-<th>试跑内容</th>
-<th>结果</th>
-<th>证据</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>style-dictionary（npm 5.8.1）</td>
-<td>用本方向 tokens.json（DTCG $type/$value）构建 CSS 变量、ES6 模块、扁平 JSON</td>
-<td><strong>实测通过</strong>：17 个变量，主色 --color-primary: #2ec4f0，间距无奇数</td>
-<td>trials/t1_result.json、trials/out/tokens.css</td>
-</tr>
-<tr>
-<td>2</td>
-<td>xstate（npm 5.33.5）</td>
-<td>写奖励领取卡状态机，跑正常 / 超时 / 人工退回三条路径和非法事件</td>
-<td><strong>实测通过</strong>：三条路径终态正确；可领取态收到 OK 不动，加载中重复 CLAIM 不动（防连点）</td>
-<td>trials/t2_result.json</td>
-</tr>
-<tr>
-<td>3</td>
-<td>pseudo-localization（npm 3.1.3）</td>
-<td>对 7 条按钮 / 提示文案做伪本地化，算长度膨胀</td>
-<td><strong>实测通过</strong>，有发现：英文最多膨胀 1.4 倍；<strong>中文源串原样返回</strong>，所以长度测试必须用英文源串</td>
-<td>trials/t3_result.json</td>
-</tr>
-</tbody></table>
-<p>复跑命令：</p>
-<pre><code class="language-bash">cd trials &amp;&amp; npm i style-dictionary xstate pseudo-localization
-node t1_style_dictionary.mjs &amp;&amp; node t2_xstate.mjs &amp;&amp; node t3_pseudo.mjs
-</code></pre>
-<p>这个发现直接改了校验台：中文按每字 16px 算宽度，不乘膨胀系数；其它语言按英文宽度乘系数（见 lib/rules.js 的 textWidth）。</p>
-<h3>最值得移植的机制</h3>
-<p><strong>XState 式“状态机 + 视觉优先级表”</strong>。把“谁和谁互斥”从文档变成结构：非法组合在状态机里根本到不了；同时成立的合法状态，再用一张固定优先级表（错误 &gt; 加载 &gt; 不可用 &gt; 空 &gt; 已拥有 &gt; 可领取 &gt; 限时 &gt; 选中 &gt; 红点）决定主视觉。落到 Figma，就是组件变体只保留一个「主状态」属性，红点 / 限时 / 选中做成布尔叠加层，变体数量从 2⁹ 降到 9 × 少量叠加（推断）。第二值得移植的是 Style Dictionary 的“一份 token、多端产物”管线。</p>
-<h2>04 第一性原理</h2>
-<table>
-<thead>
-<tr>
-<th>问题</th>
-<th>回答</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1 玩家真正需要什么？</td>
-<td>一眼看懂“这个东西现在能不能点、点了会怎样”。所有状态最终服务这一句话。</td>
-</tr>
-<tr>
-<td>2 开发团队真正缺什么？</td>
-<td>缺的不是好看的按钮，而是“组合规则写在哪、谁来检查”。状态类 bug 多出在组合，而不是单个状态（推断）。</td>
-</tr>
-<tr>
-<td>3 什么是不可再拆的最小单元？</td>
-<td>「组件 × 状态集合 × 语言 × 内容长度」这一个四元组。校验台就是围着它做的。</td>
-</tr>
-<tr>
-<td>4 哪些约束是真的？</td>
-<td>1280×720 基准、偶数间距、服务器时间为准、按钮不换行——这些是工程约束；颜色和圆角只是品牌选择。</td>
-</tr>
-<tr>
-<td>5 什么可以删掉？</td>
-<td>先不做 3D、动效库和引擎插件；先把规则和验收用例做对。</td>
-</tr>
-<tr>
-<td>6 怎么证明有价值？</td>
-<td>拿一个真实（或你自己的作品集）界面，用校验台过一遍，数出被拦下的问题个数。</td>
-</tr>
-<tr>
-<td>7 最小可卖单元是什么？</td>
-<td>「规则 + 验收用例 + token」三件套的网页版 + Figma 源文件，而不是 300 个组件的大全。</td>
-</tr>
-</tbody></table>
-<p><strong>结论行动</strong>：先用这套规则把你作品集里的 1 个游戏界面做一次“状态审计”，产出一页对比图；再决定是否做 Figma 源文件版。Figma 版建议定价 ¥99–199（建议值），7 天内只看有没有人主动问“有没有 Figma 文件”。</p>
-<h2>05 建站说明</h2>
-<ul>
-<li>视觉风格：<strong>蓝晒图纸（Cyanotype Blueprint）</strong>——普鲁士蓝纸面、白色线稿、橙红修改批注、纸胶带标签；组件预览框内是游戏深色皮肤。与 /workspace/sidebiz-sites 下 30 个站及其它对话站都不同。没有紫蓝渐变。</li>
-<li>交互工具：<strong>状态组合校验台</strong>（index.html#tool）。选组件、勾状态、选语言、改文案，实时看到：1280×720 缩放预览、主视觉判定、违规规则、自动生成的验收用例；可复制用例、导出组件 JSON；附带偶数间距检查和 token 导出。</li>
-<li>图片：hero 与流程草图共 2 张，均为 AI 生成（页面已标注）；仓库卡与三分支图为代码生成的 SVG。</li>
-<li>部署：main 与 gh-pages 两个分支，Pages 只从 gh-pages 提供，含 .nojekyll。</li>
-</ul>
-<h3>交付物：30 个组件规格</h3>
-<p>属性（最大宽为 1280 基准下的建议值）、允许状态、内容模型、异常、验收用例（节选，完整用例在校验台按组合生成）。</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>组件</th>
-<th>分类</th>
-<th>最大宽 px</th>
-<th>允许状态</th>
-<th>内容模型</th>
-<th>异常情况</th>
-<th>验收用例（节选）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>主按钮 <br><code>btn-primary</code></td>
-<td>基础交互</td>
-<td>240</td>
-<td>加载、不可用、选中、红点、限时、错误</td>
-<td>label, icon?, cost?</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>倒计时以服务器时间为准；归零时 1 秒内转为已结束，不显示负数</td>
-</tr>
-<tr>
-<td>2</td>
-<td>次按钮 <br><code>btn-secondary</code></td>
-<td>基础交互</td>
-<td>200</td>
-<td>加载、不可用、选中、错误</td>
-<td>label, icon?</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>3</td>
-<td>图标按钮 <br><code>btn-icon</code></td>
-<td>基础交互</td>
-<td>48</td>
-<td>加载、不可用、选中、红点</td>
-<td>icon, a11yLabel</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>处理掉对应事项后红点消失；父级标签红点按子项汇总，不重复计数</td>
-</tr>
-<tr>
-<td>4</td>
-<td>切换开关 <br><code>toggle</code></td>
-<td>基础交互</td>
-<td>64</td>
-<td>加载、不可用、选中</td>
-<td>a11yLabel</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>5</td>
-<td>复选框 <br><code>checkbox</code></td>
-<td>基础交互</td>
-<td>320</td>
-<td>不可用、选中、错误</td>
-<td>label</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>错误态给出原因与重试；重试走同一请求，不产生重复发放</td>
-</tr>
-<tr>
-<td>6</td>
-<td>单选 <br><code>radio</code></td>
-<td>基础交互</td>
-<td>320</td>
-<td>不可用、选中</td>
-<td>label, group</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>默认态在 1280×720 下所有间距为偶数 px；文案超长单行省略</td>
-</tr>
-<tr>
-<td>7</td>
-<td>滑块 <br><code>slider</code></td>
-<td>基础交互</td>
-<td>360</td>
-<td>不可用、选中</td>
-<td>min, max, step, value</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>默认态在 1280×720 下所有间距为偶数 px；文案超长单行省略</td>
-</tr>
-<tr>
-<td>8</td>
-<td>输入框 <br><code>input</code></td>
-<td>基础交互</td>
-<td>400</td>
-<td>加载、不可用、选中、错误、空内容</td>
-<td>placeholder, value, maxLen</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>9</td>
-<td>下拉菜单 <br><code>dropdown</code></td>
-<td>基础交互</td>
-<td>320</td>
-<td>加载、不可用、选中、错误、空内容</td>
-<td>options, value</td>
-<td>网络失败 → 错误 + 重试；连点 → 加载期间忽略；文案超长 → 单行省略 + Tooltip</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>10</td>
-<td>线性进度条 <br><code>progress-bar</code></td>
-<td>状态与反馈</td>
-<td>480</td>
-<td>加载、不可用、错误</td>
-<td>value, max, label?</td>
-<td>数值越界 → 夹到 0–max；服务器时间缺失 → 不显示倒计时；数字 &gt;99 → 显示 99+</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>11</td>
-<td>圆形进度 <br><code>progress-ring</code></td>
-<td>状态与反馈</td>
-<td>96</td>
-<td>加载、不可用</td>
-<td>value, max</td>
-<td>数值越界 → 夹到 0–max；服务器时间缺失 → 不显示倒计时；数字 &gt;99 → 显示 99+</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>12</td>
-<td>加载指示器 <br><code>spinner</code></td>
-<td>状态与反馈</td>
-<td>64</td>
-<td>加载</td>
-<td>a11yLabel</td>
-<td>数值越界 → 夹到 0–max；服务器时间缺失 → 不显示倒计时；数字 &gt;99 → 显示 99+</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>13</td>
-<td>红点/徽章 <br><code>badge</code></td>
-<td>状态与反馈</td>
-<td>40</td>
-<td>红点</td>
-<td>count?, max</td>
-<td>数值越界 → 夹到 0–max；服务器时间缺失 → 不显示倒计时；数字 &gt;99 → 显示 99+</td>
-<td>处理掉对应事项后红点消失；父级标签红点按子项汇总，不重复计数</td>
-</tr>
-<tr>
-<td>14</td>
-<td>标签芯片 <br><code>chip</code></td>
-<td>状态与反馈</td>
-<td>160</td>
-<td>不可用、选中、限时</td>
-<td>label</td>
-<td>数值越界 → 夹到 0–max；服务器时间缺失 → 不显示倒计时；数字 &gt;99 → 显示 99+</td>
-<td>倒计时以服务器时间为准；归零时 1 秒内转为已结束，不显示负数</td>
-</tr>
-<tr>
-<td>15</td>
-<td>倒计时器 <br><code>countdown</code></td>
-<td>状态与反馈</td>
-<td>160</td>
-<td>加载、不可用、限时、错误</td>
-<td>deadline, serverTime</td>
-<td>数值越界 → 夹到 0–max；服务器时间缺失 → 不显示倒计时；数字 &gt;99 → 显示 99+</td>
-<td>倒计时以服务器时间为准；归零时 1 秒内转为已结束，不显示负数</td>
-</tr>
-<tr>
-<td>16</td>
-<td>资源条 <br><code>resource-bar</code></td>
-<td>状态与反馈</td>
-<td>280</td>
-<td>加载、红点、限时</td>
-<td>value, max, regenAt?</td>
-<td>数值越界 → 夹到 0–max；服务器时间缺失 → 不显示倒计时；数字 &gt;99 → 显示 99+</td>
-<td>倒计时以服务器时间为准；归零时 1 秒内转为已结束，不显示负数</td>
-</tr>
-<tr>
-<td>17</td>
-<td>技能槽 <br><code>skill-slot</code></td>
-<td>游戏专用</td>
-<td>72</td>
-<td>加载、不可用、选中、红点、错误</td>
-<td>icon, cooldownMs, hotkey</td>
-<td>图标缺失 → 稀有度色块占位；数量为 0 → 空内容；领取重复回包 → 以单号去重</td>
-<td>处理掉对应事项后红点消失；父级标签红点按子项汇总，不重复计数</td>
-</tr>
-<tr>
-<td>18</td>
-<td>物品槽 <br><code>item-slot</code></td>
-<td>游戏专用</td>
-<td>88</td>
-<td>加载、不可用、选中、红点、限时、已拥有、可领取、空内容</td>
-<td>icon, rarity, count</td>
-<td>图标缺失 → 稀有度色块占位；数量为 0 → 空内容；领取重复回包 → 以单号去重</td>
-<td>领取成功后状态变为「已拥有」，红点在同一帧消失，货币/背包数量同步更新</td>
-</tr>
-<tr>
-<td>19</td>
-<td>货币显示 <br><code>currency</code></td>
-<td>游戏专用</td>
-<td>180</td>
-<td>加载、红点、错误</td>
-<td>amount, currencyId</td>
-<td>图标缺失 → 稀有度色块占位；数量为 0 → 空内容；领取重复回包 → 以单号去重</td>
-<td>处理掉对应事项后红点消失；父级标签红点按子项汇总，不重复计数</td>
-</tr>
-<tr>
-<td>20</td>
-<td>头像 <br><code>avatar</code></td>
-<td>游戏专用</td>
-<td>72</td>
-<td>加载、选中、红点、空内容</td>
-<td>image, level, frame?</td>
-<td>图标缺失 → 稀有度色块占位；数量为 0 → 空内容；领取重复回包 → 以单号去重</td>
-<td>处理掉对应事项后红点消失；父级标签红点按子项汇总，不重复计数</td>
-</tr>
-<tr>
-<td>21</td>
-<td>奖励领取卡 <br><code>reward-card</code></td>
-<td>游戏专用</td>
-<td>240</td>
-<td>加载、不可用、选中、红点、限时、已拥有、可领取、错误</td>
-<td>title, icon, amount, deadline?</td>
-<td>图标缺失 → 稀有度色块占位；数量为 0 → 空内容；领取重复回包 → 以单号去重</td>
-<td>领取成功后状态变为「已拥有」，红点在同一帧消失，货币/背包数量同步更新</td>
-</tr>
-<tr>
-<td>22</td>
-<td>任务追踪项 <br><code>quest-item</code></td>
-<td>游戏专用</td>
-<td>400</td>
-<td>不可用、选中、红点、限时、已拥有、可领取</td>
-<td>title, progress, reward, deadline?</td>
-<td>图标缺失 → 稀有度色块占位；数量为 0 → 空内容；领取重复回包 → 以单号去重</td>
-<td>领取成功后状态变为「已拥有」，红点在同一帧消失，货币/背包数量同步更新</td>
-</tr>
-<tr>
-<td>23</td>
-<td>列表项 <br><code>list-item</code></td>
-<td>容器与浮层</td>
-<td>560</td>
-<td>加载、不可用、选中、红点、空内容</td>
-<td>title, subtitle?, trailing?</td>
-<td>内容为空 → 空态插画 + 文案；层级冲突 → 模态 &gt; 确认 &gt; Toast &gt; Tooltip；返回键 → 关闭最上层</td>
-<td>处理掉对应事项后红点消失；父级标签红点按子项汇总，不重复计数</td>
-</tr>
-<tr>
-<td>24</td>
-<td>标签栏 <br><code>tab-bar</code></td>
-<td>容器与浮层</td>
-<td>1184</td>
-<td>不可用、选中、红点</td>
-<td>tabs[]</td>
-<td>内容为空 → 空态插画 + 文案；层级冲突 → 模态 &gt; 确认 &gt; Toast &gt; Tooltip；返回键 → 关闭最上层</td>
-<td>处理掉对应事项后红点消失；父级标签红点按子项汇总，不重复计数</td>
-</tr>
-<tr>
-<td>25</td>
-<td>模态对话框 <br><code>modal</code></td>
-<td>容器与浮层</td>
-<td>720</td>
-<td>加载、错误</td>
-<td>title, body, actions[]</td>
-<td>内容为空 → 空态插画 + 文案；层级冲突 → 模态 &gt; 确认 &gt; Toast &gt; Tooltip；返回键 → 关闭最上层</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>26</td>
-<td>Toast <br><code>toast</code></td>
-<td>容器与浮层</td>
-<td>480</td>
-<td>错误</td>
-<td>message, durationMs</td>
-<td>内容为空 → 空态插画 + 文案；层级冲突 → 模态 &gt; 确认 &gt; Toast &gt; Tooltip；返回键 → 关闭最上层</td>
-<td>错误态给出原因与重试；重试走同一请求，不产生重复发放</td>
-</tr>
-<tr>
-<td>27</td>
-<td>Tooltip <br><code>tooltip</code></td>
-<td>容器与浮层</td>
-<td>320</td>
-<td>仅默认</td>
-<td>text, anchor</td>
-<td>内容为空 → 空态插画 + 文案；层级冲突 → 模态 &gt; 确认 &gt; Toast &gt; Tooltip；返回键 → 关闭最上层</td>
-<td>默认态在 1280×720 下所有间距为偶数 px；返回键关闭最上层</td>
-</tr>
-<tr>
-<td>28</td>
-<td>确认弹窗 <br><code>confirm</code></td>
-<td>容器与浮层</td>
-<td>560</td>
-<td>加载、错误</td>
-<td>title, body, confirm, cancel</td>
-<td>内容为空 → 空态插画 + 文案；层级冲突 → 模态 &gt; 确认 &gt; Toast &gt; Tooltip；返回键 → 关闭最上层</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-<tr>
-<td>29</td>
-<td>面板标题栏 <br><code>panel-header</code></td>
-<td>容器与浮层</td>
-<td>1184</td>
-<td>红点</td>
-<td>title, back?, actions?</td>
-<td>内容为空 → 空态插画 + 文案；层级冲突 → 模态 &gt; 确认 &gt; Toast &gt; Tooltip；返回键 → 关闭最上层</td>
-<td>处理掉对应事项后红点消失；父级标签红点按子项汇总，不重复计数</td>
-</tr>
-<tr>
-<td>30</td>
-<td>滚动列表 <br><code>scroll-list</code></td>
-<td>容器与浮层</td>
-<td>960</td>
-<td>加载、错误、空内容</td>
-<td>items[], pageSize</td>
-<td>内容为空 → 空态插画 + 文案；层级冲突 → 模态 &gt; 确认 &gt; Toast &gt; Tooltip；返回键 → 关闭最上层</td>
-<td>点击后 100ms 内进入加载；加载中重复点击不再触发请求；超过 8s（建议值）转入错误并显示重试</td>
-</tr>
-</tbody></table>
-<h4>互斥与内容规则</h4>
-<p>视觉优先级：错误 &gt; 加载 &gt; 不可用 &gt; 空内容 &gt; 已拥有 &gt; 可领取 &gt; 限时 &gt; 选中 &gt; 红点</p>
-<table>
-<thead>
-<tr>
-<th>规则</th>
-<th>级别</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>R1</td>
-<td>拦截</td>
-<td>加载 与 不可用 互斥：加载中的控件仍算“可操作待返回”，不可用是“操作被拒绝”</td>
-</tr>
-<tr>
-<td>R2</td>
-<td>拦截</td>
-<td>已拥有 与 可领取 互斥：同一物品不能既已到手又能再领</td>
-</tr>
-<tr>
-<td>R3</td>
-<td>拦截</td>
-<td>错误 与 加载 互斥：出错时必须停止转圈并给出重试</td>
-</tr>
-<tr>
-<td>R4</td>
-<td>警告</td>
-<td>已拥有 时不应再挂红点：红点只表示“有待处理的新事”</td>
-</tr>
-<tr>
-<td>R5</td>
-<td>拦截</td>
-<td>空内容 不能与 选中/已拥有/可领取 共存：没有内容就没有可选、可领的对象</td>
-</tr>
-<tr>
-<td>R6</td>
-<td>警告</td>
-<td>不可用 + 选中：只允许用于“当前页但被锁定”的标签，其他组件请去掉选中</td>
-</tr>
-<tr>
-<td>R7</td>
-<td>拦截</td>
-<td>可领取 + 不可用 互斥：能领却点不了会被理解为 bug；条件未满足请用“未达成”文案而不是可领取</td>
-</tr>
-<tr>
-<td>R8</td>
-<td>警告</td>
-<td>限时 + 已拥有：倒计时应换成“已拥有”标签，避免误导玩家再买</td>
-</tr>
-<tr>
-<td>R9</td>
-<td>拦截</td>
-<td>组件不支持的状态（如滑块“已拥有”）</td>
-</tr>
-<tr>
-<td>R10</td>
-<td>拦截</td>
-<td>限时必须有服务器 deadline；过期自动转已结束</td>
-</tr>
-<tr>
-<td>R11</td>
-<td>警告</td>
-<td>文案宽度超出可用宽度（按语言膨胀系数估算）</td>
-</tr>
-</tbody></table>
-<h4>设计变量（tokens.json，DTCG 格式）</h4>
-<table>
-<thead>
-<tr>
-<th>组</th>
-<th>变量</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>颜色</td>
-<td>bg #0F1C2E · primary #2EC4F0 · accent #F5A623 · success #3DDC97 · danger #E74C3C · text #EEF3F8 · muted #8A9BB0</td>
-</tr>
-<tr>
-<td>间距</td>
-<td>xs 8 · sm 16 · md 24 · lg 32 · xl 48（只用偶数）</td>
-</tr>
-<tr>
-<td>圆角</td>
-<td>sm 8 · md 12</td>
-</tr>
-<tr>
-<td>字号</td>
-<td>标题 24 · 正文 16 · 标签 12</td>
-</tr>
-</tbody></table>
-<h4>示例流程：奖励领取</h4>
-<ol>
-<li>进入奖励面板，标签栏「奖励」挂红点（红点按子项汇总，不重复计数）。</li>
-<li>选中可领取的物品槽：主视觉「可领取」，选中为叠加层。</li>
-<li>弹出模态框显示详情；点击「领取」进入加载，加载中重复点击无效。</li>
-<li>成功：状态切到「已拥有」，同一帧红点消失，货币显示更新。超时（8s，建议值）：转错误 + 重试，重试用同一单号防重复发放。人工退回：回到可领取并提示原因。</li>
-</ol>
-<h4>使用教程（5 步）</h4>
-<ol>
-<li>打开 #tool，选择要做的组件。</li>
-<li>勾上设计稿里同时出现的状态，看右侧是否有红色「拦截」。</li>
-<li>切换语言到 de / pseudo，填入真实文案，看是否溢出。</li>
-<li>复制验收用例，贴进需求文档或测试单。</li>
-<li>导出组件 JSON 给开发；token 用 trials/out/tokens.css 或按 trials/t1_style_dictionary.mjs 自己构建。</li>
-</ol>
-<h2>06 100× 分析（只分析，不改代码）</h2>
-<table>
-<thead>
-<tr>
-<th>放大 100 倍的是什么</th>
-<th>会先坏掉什么</th>
-<th>该怎么应对（分析）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>组件从 30 到 3000</td>
-<td>规则表手写维护不动；Figma 变体爆炸</td>
-<td>规则按“状态族”抽象，组件只声明允许的状态族；Figma 只留主状态属性</td>
-</tr>
-<tr>
-<td>语言从 5 到 50</td>
-<td>膨胀系数拍脑袋不准；RTL、竖排、字体回退</td>
-<td>用真实译文跑宽度统计，按语言给 P95 系数；字体回退单独测</td>
-</tr>
-<tr>
-<td>客户从 1 到 100</td>
-<td>每家都要改皮肤，规则被改乱</td>
-<td>皮肤 = token，规则只读；客户改 token 不改规则</td>
-</tr>
-<tr>
-<td>校验从手点到 CI</td>
-<td>浏览器手点不可持续</td>
-<td>rules.js 已是纯函数，可直接进 CI；截图对比用 Playwright</td>
-</tr>
-<tr>
-<td>状态从 9 到 30</td>
-<td>优先级表线性排序不够表达</td>
-<td>改成“分层”：阻断层 / 结果层 / 提示层，每层内部再排序</td>
-</tr>
-<tr>
-<td>价格从 ¥99 到 ¥9900</td>
-<td>买家要的是落地服务而非文件</td>
-<td>变成“规范 + 审计”服务，按项目收费（建议值另议）</td>
-</tr>
-</tbody></table>
-<h2>07 20 个风险（对照 HMI 主线）</h2>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>风险</th>
-<th>对 HMI 主线的影响</th>
-<th>处置</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>花太多时间做游戏组件，挤占转岗准备</td>
-<td>高</td>
-<td>每周上限 4 小时（建议值），产出必须能放进作品集</td>
-</tr>
-<tr>
-<td>2</td>
-<td>作品集看起来“还是游戏”</td>
-<td>高</td>
-<td>同一套规则另做一页座舱告警版对照</td>
-</tr>
-<tr>
-<td>3</td>
-<td>配色沿用 Grok 回复，来历不明</td>
-<td>中</td>
-<td>售卖前换成自定配色，或做一次相似度自查</td>
-</tr>
-<tr>
-<td>4</td>
-<td>被认为抄某款游戏界面</td>
-<td>中</td>
-<td>只用通用词，不描任何上线游戏截图</td>
-</tr>
-<tr>
-<td>5</td>
-<td>AI 插图被质疑</td>
-<td>低</td>
-<td>已标「AI 生成」，商用版换手绘</td>
-</tr>
-<tr>
-<td>6</td>
-<td>规则与真实引擎实现不一致</td>
-<td>中</td>
-<td>规则只描述行为，不规定实现；附验收用例</td>
-</tr>
-<tr>
-<td>7</td>
-<td>伪本地化不处理中文源串（t3 实测）</td>
-<td>中</td>
-<td>长度测试以英文源串为准，中文另设字数上限</td>
-</tr>
-<tr>
-<td>8</td>
-<td>膨胀系数 de 1.35 / ar 1.25 为建议值</td>
-<td>中</td>
-<td>有真实译文后替换</td>
-</tr>
-<tr>
-<td>9</td>
-<td>1280×720 基准在超宽屏失效</td>
-<td>中</td>
-<td>座舱多为异形宽屏，迁移时改为安全区 + 栅格</td>
-</tr>
-<tr>
-<td>10</td>
-<td>只做深色皮肤</td>
-<td>低</td>
-<td>token 已分离，可加浅色</td>
-</tr>
-<tr>
-<td>11</td>
-<td>无障碍（色弱、字号）未覆盖</td>
-<td>中</td>
-<td>红点需配数字或形状，不只靠红色</td>
-</tr>
-<tr>
-<td>12</td>
-<td>动效未定义</td>
-<td>低</td>
-<td>留到第二期；HMI 动效时长另有安全要求</td>
-</tr>
-<tr>
-<td>13</td>
-<td>买家太小众，卖不动</td>
-<td>中</td>
-<td>先当作品集资产，不依赖销售</td>
-</tr>
-<tr>
-<td>14</td>
-<td>定价无依据</td>
-<td>中</td>
-<td>全部标建议值，7 天看询问数</td>
-</tr>
-<tr>
-<td>15</td>
-<td>许可证混用（MIT / Apache / W3C）</td>
-<td>低</td>
-<td>本仓只用 MIT；依赖不打包进商品</td>
-</tr>
-<tr>
-<td>16</td>
-<td>校验台被当成“完整工具”承诺</td>
-<td>中</td>
-<td>页面写明范围：规则 + 用例，不含引擎接入</td>
-</tr>
-<tr>
-<td>17</td>
-<td>规则过严导致设计师绕开</td>
-<td>中</td>
-<td>分 error / warn 两级，warn 可解释后保留</td>
-</tr>
-<tr>
-<td>18</td>
-<td>驾驶场景“禁用”比游戏严格得多</td>
-<td>高</td>
-<td>迁移 HMI 时把“驾驶中禁用”放最高优先级层</td>
-</tr>
-<tr>
-<td>19</td>
-<td>维护断档</td>
-<td>低</td>
-<td>规则纯函数 + 单测，半年后也能接着改</td>
-</tr>
-<tr>
-<td>20</td>
-<td>面试官只看结果不看过程</td>
-<td>中</td>
-<td>作品集用“发现 → 规则 → 拦截数”三格讲故事</td>
-</tr>
-</tbody></table>
-<h2>08 20 个心智模型 + 额外模型</h2>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>模型</th>
-<th>在本方向的用法</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>第一性原理</td>
-<td>拆到“组件 × 状态 × 语言 × 长度”四元组</td>
-</tr>
-<tr>
-<td>2</td>
-<td>逆向思维</td>
-<td>先列“最容易出 bug 的组合”，再写规则</td>
-</tr>
-<tr>
-<td>3</td>
-<td>帕累托</td>
-<td>30 个组件里，奖励卡、物品槽、按钮占了大部分状态组合</td>
-</tr>
-<tr>
-<td>4</td>
-<td>系统思维</td>
-<td>红点是父子汇总的系统，不是单个组件</td>
-</tr>
-<tr>
-<td>5</td>
-<td>有限状态机</td>
-<td>互斥用结构表达，而非靠人记</td>
-</tr>
-<tr>
-<td>6</td>
-<td>优先级队列</td>
-<td>多状态同时为真时决定主视觉</td>
-</tr>
-<tr>
-<td>7</td>
-<td>防呆（Poka-yoke）</td>
-<td>加载中禁止重复点击</td>
-</tr>
-<tr>
-<td>8</td>
-<td>单一事实来源</td>
-<td>token 只在 tokens.json 定义</td>
-</tr>
-<tr>
-<td>9</td>
-<td>契约设计</td>
-<td>组件声明允许状态，越界即报错</td>
-</tr>
-<tr>
-<td>10</td>
-<td>失败模式分析（FMEA）</td>
-<td>超时、人工退回、过期三分支</td>
-</tr>
-<tr>
-<td>11</td>
-<td>最小可行产品</td>
-<td>规则 + 用例 + token 三件套</td>
-</tr>
-<tr>
-<td>12</td>
-<td>能力圈</td>
-<td>你的优势是交互规则，不是插画</td>
-</tr>
-<tr>
-<td>13</td>
-<td>机会成本</td>
-<td>与 HMI 转岗时间对冲</td>
-</tr>
-<tr>
-<td>14</td>
-<td>复利</td>
-<td>规则一次写好，每个新项目都受益</td>
-</tr>
-<tr>
-<td>15</td>
-<td>林迪效应</td>
-<td>状态与反馈原则长期不变，比视觉风格更耐用</td>
-</tr>
-<tr>
-<td>16</td>
-<td>奥卡姆剃刀</td>
-<td>9 种状态够用，不再加</td>
-</tr>
-<tr>
-<td>17</td>
-<td>二阶效应</td>
-<td>规则太严 → 设计师绕开 → 规则失效</td>
-</tr>
-<tr>
-<td>18</td>
-<td>证伪</td>
-<td>拿反例来破规则</td>
-</tr>
-<tr>
-<td>19</td>
-<td>认知负荷</td>
-<td>一个组件同屏最多 1 个主状态 + 2 个叠加</td>
-</tr>
-<tr>
-<td>20</td>
-<td>飞轮</td>
-<td>用例 → 被拦截问题 → 新规则 → 更多用例</td>
-</tr>
-<tr>
-<td>额外</td>
-<td>希克定律 / 费茨定律</td>
-<td>按钮最小 48px 触控，选项数控制</td>
-</tr>
-<tr>
-<td>额外</td>
-<td>雅各布定律</td>
-<td>玩家习惯的红点、倒计时样式别乱改</td>
-</tr>
-</tbody></table>
-<h2>09 五轮去 AI 味</h2>
-<p>详见 iterations/ROUND_LOG.md。</p>
-<ul>
-<li><strong>R1｜2026-12-17 14:41</strong>：验收用例第一条写成「主视觉按「default」呈现」，中文句子里夹了英文枚举值</li>
-<li><strong>R2｜2026-12-17 14:43</strong>：语言膨胀系数被重复计算。默认德语文案已经是德文，再乘 1.35，宽度被高估约三成，会把不该截断的按钮报成溢出</li>
-<li><strong>R3｜2026-12-17 14:44</strong>：没有冲突时，结果行左边空出 52px，像缺了一个图标</li>
-<li><strong>R4｜2026-12-17 14:52</strong>：仓库卡上的大号总分压住了「36 / 40」等分项数字；三分支图里「人工退回」字样压在箭头上，起点箭头没有箭头头</li>
-<li><strong>R5｜2026-12-17 14:55</strong>：30 个组件表的「验收用例」一列每行都是同一句模板话（“给定 X 处于「加载」……所有间距为偶数 px”），读起来像批量生成</li>
-</ul>
-<p><a id="verify"></a></p>
-<h2>10 验证（#verify）</h2>
-<p>更新于 2026-12-17 14:47 上海时间。本节只放验证结果，命令都可复制重跑。</p>
-<table>
-<thead>
-<tr>
-<th>项</th>
-<th>结果</th>
-<th>命令 / 证据</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>引擎单测</td>
-<td>28 / 28 通过</td>
-<td>node tests/*.test.cjs → tests/unit_result.json</td>
-</tr>
-<tr>
-<td>交互测试（本地）</td>
-<td>20 / 20 通过</td>
-<td>node tests/ui.cjs <a href="http://localhost:PORT/">http://localhost:PORT/</a> → tests/ui_result.json</td>
-</tr>
-<tr>
-<td>交互测试（线上）</td>
-<td>20 / 20 通过</td>
-<td>node tests/ui.cjs <a href="https://wulinjun007.github.io/chat-05-game-ui-component-system/">https://wulinjun007.github.io/chat-05-game-ui-component-system/</a></td>
-</tr>
-<tr>
-<td>Top3 试跑 t1（style-dictionary）</td>
-<td>实测通过</td>
-<td>trials/t1_result.json</td>
-</tr>
-<tr>
-<td>Top3 试跑 t2（xstate）</td>
-<td>实测通过</td>
-<td>trials/t2_result.json</td>
-</tr>
-<tr>
-<td>Top3 试跑 t3（pseudo-localization）</td>
-<td>实测通过</td>
-<td>trials/t3_result.json</td>
-</tr>
-<tr>
-<td>部署</td>
-<td>main fdfee7d · gh-pages fdfee7d（首版；本节更新为第二次提交，哈希见 git log）（Pages 只从 gh-pages 提供，含 .nojekyll）</td>
-<td>GitHub 连接器 pushFiles（整批一次提交，未逐文件上传）</td>
-</tr>
-</tbody></table>
-<h3>curl HEAD</h3>
-<pre><code># curl -sI，2026-12-17 14:47 上海时间
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/.nojekyll
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/index.html
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/app.js
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/styles.css
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/report.md
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/README.md
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/LICENSE
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/iterations/ROUND_LOG.md
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/media/branches.svg
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/media/hero-ai.svg
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/media/sketch-ai.svg
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/media/repos/01.svg
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/samples/verified-repos.json
-200 https://wulinjun007.github.io/chat-05-game-ui-component-system/lib/rules.js
-</code></pre>
-<h3>说明</h3>
-<ul>
-<li>插图为二进制 JPEG，连接器只能推送文本，所以把压缩后的图以 data URI 包进 media/hero-ai.svg、media/sketch-ai.svg（仍是同一张 AI 生成图）；原图与截图保留在本地 /workspace/chat-sites/05-game-ui-component-system/，没有上传。</li>
-<li>GitHub 读取（仓库核验）走连接器，无法直接套 shell 的 flock，改为同一单元内串行、每次间隔 ≥1.1 秒；推送期间由后台进程持有 /tmp/sidebiz-github.lock 与 /tmp/sidebiz-push.lock，浏览器测试套 /tmp/sidebiz-browser.lock。</li>
-<li>trials/node_modules 未推送；重跑请先 npm i。</li>
-</ul>
-</article>
-<footer><span>原创 · MIT · 插图标「AI 生成」</span><span>出图 2026-12-17 14:47 上海时间</span><span><a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a></span></footer>
-</div>
-<script src="lib/rules.js"></script><script src="app.js"></script>
-</body></html>
+  <section class="section catalog-section" id="components">
+    <div class="container">
+      <header class="section-head split" data-reveal>
+        <div>
+          <p class="eyebrow">30 COMPONENTS</p>
+          <h2>30 个组件，<br>一屏看清长什么样。</h2>
+        </div>
+        <p class="section-lead">每张卡都是实际渲染的组件预览，不是截图。底部圆点表示它支持的状态；点任意一张，直接带着它进入校验台。</p>
+      </header>
+      <div class="catalog-filters" id="catalog-filters" role="group" aria-label="按分类筛选组件"></div>
+      <div class="catalog-grid" id="catalog-grid" data-reveal></div>
+    </div>
+  </section>
+
+  <section class="section rules-section" id="rules">
+    <div class="container">
+      <header class="section-head split" data-reveal>
+        <div>
+          <p class="eyebrow">11 RULES</p>
+          <h2>规则不藏在<br>文档第 37 页。</h2>
+        </div>
+        <p class="section-lead">11 条规则都能在校验台里触发。每条写明后果和改法，而不是只丢一个错误码；拦截与提醒分开计数。</p>
+      </header>
+      <div class="rule-summary" data-reveal>
+        <div class="rs-item"><i class="rs-dot bad" aria-hidden="true"></i><b>7 条拦截</b><span>非法组合直接判定不通过</span></div>
+        <div class="rs-item"><i class="rs-dot warn" aria-hidden="true"></i><b>4 条提醒</b><span>能跑通，但会误导玩家或撑爆布局</span></div>
+        <div class="rs-item"><i class="rs-dot ok" aria-hidden="true"></i><b>全部可复现</b><span>用上方预置场景或勾选状态即可触发</span></div>
+      </div>
+      <div class="rules-grid" id="rules-grid" data-reveal></div>
+    </div>
+  </section>
+
+  <section class="section ref-section" id="references">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">DESIGN REFERENCES</p>
+        <h2>不是凭空画的：<br>看了 GitHub 设计系统榜单前 50。</h2>
+        <p class="section-lead">按 <code>design-system</code>、<code>component-library</code>、<code>ui-components</code>、<code>design-tokens</code> 四个 GitHub 话题各取星标前 50，剔除系统设计面试、教程合集和重复项，再对照 Apple HIG、Material 3 与 WCAG 动效条款。下面是落进页面的 6 条原则。</p>
+      </header>
+
+      <div class="ref-stats" data-reveal>
+        <div><b class="mono">4</b><span>话题榜单</span></div>
+        <div><b class="mono">50</b><span>每榜逐项看</span></div>
+        <div><b class="mono">6</b><span>条落地原则</span></div>
+        <div><b class="mono">13</b><span>个工程实测仓库</span></div>
+      </div>
+
+      <div class="principle-grid">
+        <article class="principle p-wide" data-reveal>
+          <div class="p-top"><span class="p-num mono">01</span><h3>中性 chrome，把颜色留给状态</h3></div>
+          <p>页面底色、导航、边框和卡片都用黑白灰；青、琥珀、绿、红只在组件预览和判定结果里出现。看界面时，视线会先落在「哪里不一样」。</p>
+          <div class="p-src"><span>Primer CSS</span><span>Carbon</span><span>Polaris</span></div>
+          <p class="p-land"><b>落在本站</b>近黑底 + 4 档灰面；彩色只给 9 种状态、组件美术和通过/拦截判定。</p>
+        </article>
+
+        <article class="principle" data-reveal style="--d:1">
+          <div class="p-top"><span class="p-num mono">02</span><h3>Token 先行，组件后画</h3></div>
+          <p>间距与颜色先写成变量，再由变量驱动组件，避免每个页面各调一套数值。</p>
+          <div class="p-src"><span>Material UI</span><span>Chakra UI</span><span>Style Dictionary</span><span>DTCG</span></div>
+          <p class="p-land"><b>落在本站</b>8/16/24/32/48 间距与 7 个颜色收进 17 个变量，校验台可展开看 CSS 构建产物。</p>
+        </article>
+
+        <article class="principle" data-reveal style="--d:2">
+          <div class="p-top"><span class="p-num mono">03</span><h3>状态是一等公民</h3></div>
+          <p>组件先声明自己支持哪些状态、状态之间如何互斥，再谈默认态长什么样。</p>
+          <div class="p-src"><span>Radix Primitives</span><span>Base UI</span><span>Zag / Ark UI</span><span>XState</span></div>
+          <p class="p-land"><b>落在本站</b>30 个组件各有允许状态表；用 <code>s-*</code> 类驱动样式，非法组合由规则引擎拦截。</p>
+        </article>
+
+        <article class="principle" data-reveal>
+          <div class="p-top"><span class="p-num mono">04</span><h3>可访问性是默认值</h3></div>
+          <p>焦点、键盘、读屏标签和点击区域不是交付前补的检查项，而是组件的基本行为。</p>
+          <div class="p-src"><span>React Aria / Spectrum</span><span>Radix</span><span>WCAG 2.2</span></div>
+          <p class="p-land"><b>落在本站</b>44px 起的点击目标、可见焦点环、自绘控件也保留原生 checkbox、语义化标题层级与 aria 标签。</p>
+        </article>
+
+        <article class="principle" data-reveal style="--d:1">
+          <div class="p-top"><span class="p-num mono">05</span><h3>动效只做三件事：确认、解释、指路</h3></div>
+          <p>悬停和按压即时反馈，进入视口只做一次轻微上移淡入，判定变化用淡入说明结果。不做视差、滚动劫持和装饰性循环动画。</p>
+          <div class="p-src"><span>Apple HIG · Motion</span><span>Material 3</span><span>Motion</span><span>React Spring</span><span>WCAG 2.3.3</span></div>
+          <p class="p-land"><b>落在本站</b>反馈 160–220ms、进入视口 14px 位移；<code>prefers-reduced-motion</code> 下全部退化为静止或淡入。</p>
+        </article>
+
+        <article class="principle p-wide" data-reveal style="--d:2">
+          <div class="p-top"><span class="p-num mono">06</span><h3>说人话，留证据</h3></div>
+          <p>标题保留观点，正文不用「赋能、一站式、极致」这类空词。每个数字写清单位、时间和来源；是建议值就标建议值，是推断就标推断。</p>
+          <div class="p-src"><span>Polaris Content</span><span>Carbon Content</span><span>ROUND_LOG</span></div>
+          <p class="p-land"><b>落在本站</b>首页只放产品、组件与证据；AI 示意图退出首屏，完整过程和去 AI 味记录移到独立报告页。</p>
+        </article>
+      </div>
+
+      <div class="ref-block" data-reveal>
+        <div class="ref-block-head">
+          <h3>12 个锚点仓库</h3>
+          <p>星标为 2026-12-17 查询值，仅作参考量级；点开去 GitHub 看原仓库。</p>
+        </div>
+        <div class="anchor-repos" id="anchor-repos"></div>
+      </div>
+
+      <div class="ref-more" data-reveal>
+        <div class="ref-more-card">
+          <span class="mono ref-more-kicker">视觉节奏参考</span>
+          <a class="ref-more-title" href="https://appleslides.com" target="_blank" rel="noopener noreferrer">appleslides.com <span aria-hidden="true">↗</span></a>
+          <p>近黑底、圆角 Bento、缩略图优先。借它的浏览节奏和暗色层次，不借苹果的素材与商标。</p>
+        </div>
+        <div class="ref-more-card">
+          <span class="mono ref-more-kicker">全球规范</span>
+          <div class="link-row">
+            <a href="https://developer.apple.com/design/human-interface-guidelines/motion" target="_blank" rel="noopener noreferrer">Apple HIG · Motion ↗</a>
+            <a href="https://m3.material.io/styles/motion/overview/how-it-works" target="_blank" rel="noopener noreferrer">Material 3 · Motion ↗</a>
+            <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html" target="_blank" rel="noopener noreferrer">WCAG 2.3.3 ↗</a>
+            <a href="https://www.radix-ui.com/primitives/docs/guides/animation" target="_blank" rel="noopener noreferrer">Radix · Animation ↗</a>
+          </div>
+          <p>动效只用于确认、解释和指路；用户开启「减少动态效果」时，用淡入或静止替代位移与缩放。</p>
+        </div>
+      </div>
+
+      <div class="verified-block" id="verified">
+        <div class="ref-block-head" data-reveal>
+          <h3>工程选型：13 个仓库，3 个真跑过</h3>
+          <p>2026-12-17 14:24 上海时间核验。分数按「适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10」打分，属于本项目判断，不是官方评级。</p>
+        </div>
+        <div class="repo-grid" id="verified-repos" data-reveal></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section verify-section" id="verify">
+    <div class="container">
+      <header class="section-head split" data-reveal>
+        <div>
+          <p class="eyebrow">VERIFICATION</p>
+          <h2>可复查，<br>不靠形容词。</h2>
+        </div>
+        <p class="section-lead">测试命令都可复制重跑。线上页面不加载第三方脚本、字体或图片，所有预览由本地渲染器生成。</p>
+      </header>
+
+      <div class="verify-grid">
+        <article class="verify-card" data-reveal>
+          <span class="v-label">引擎单测</span>
+          <b class="v-num mono">29<span>/29</span></b>
+          <p>规则、优先级、验收用例与偶数间距检查全部通过。</p>
+          <code>node tests/rules.test.cjs</code>
+        </article>
+        <article class="verify-card" data-reveal style="--d:1">
+          <span class="v-label">交互测试</span>
+          <b class="v-num mono">24<span>/24</span></b>
+          <p>校验台、组件目录、参考系、规则卡与移动端无横向滚动。</p>
+          <code>NODE_PATH=$(npm root -g) node tests/ui.cjs &lt;url&gt;</code>
+        </article>
+        <article class="verify-card" data-reveal style="--d:2">
+          <span class="v-label">Top3 试跑</span>
+          <b class="v-num mono">3<span>/3</span></b>
+          <p>Style Dictionary、XState、伪本地化按脚本实测通过。</p>
+          <code>trials/t1–t3_result.json</code>
+        </article>
+        <article class="verify-card" data-reveal style="--d:3">
+          <span class="v-label">线上资源</span>
+          <b class="v-num mono">200</b>
+          <p>首页、脚本、样式与规则库同源加载；无外部请求。</p>
+          <code>curl -sI &lt;url&gt;</code>
+        </article>
+      </div>
+
+      <div class="changed" data-reveal>
+        <div class="changed-copy">
+          <p class="eyebrow">THIS REDESIGN</p>
+          <h3>这次改版，删掉了什么</h3>
+          <p>不是换一层皮，而是把干扰阅读的东西拿掉，让组件、规则和证据自己说话。</p>
+        </div>
+        <ul class="changed-list">
+          <li><b class="mono">01</b><span><strong>蓝晒图纸纹理与满屏网格线</strong>：换成近黑底和细分隔线，长时间看组件预览不刺眼。</span></li>
+          <li><b class="mono">02</b><span><strong>首屏 AI 示意图</strong>：换成 6 块由真实渲染器生成的组件拼板，所见即校验台里的样子。</span></li>
+          <li><b class="mono">03</b><span><strong>直接铺在首页的完整报告</strong>：移到独立阅读页，首页只留结论、数字与入口。</span></li>
+          <li><b class="mono">04</b><span><strong>无意义的循环动效</strong>：只在悬停、进入视口和判定变化时动，并尊重「减少动态效果」。</span></li>
+        </ul>
+      </div>
+
+      <div class="report-cta" data-reveal>
+        <div>
+          <span class="mono cta-kicker">FULL REPORT</span>
+          <h3>完整过程与验证记录</h3>
+          <p>需求重写、30 个组件规格、20 个风险、20 个心智模型、五轮去 AI 味记录与线上验证，原文都在。</p>
+        </div>
+        <div class="report-links">
+          <a class="btn btn-primary" href="report.html">打开完整报告 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a class="btn btn-ghost" href="report.md">Markdown 原文</a>
+          <a class="btn btn-ghost" href="verify.md">验证记录</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div><b>游戏交互组件体系 · CH-05</b><span>状态组合校验台与 30 组件实景目录</span></div>
+    </div>
+    <p class="footer-note">规则与代码原创，MIT 许可；不含任何公司内部组件或未授权素材。价格、阈值为建议值，判断标「推断」。旧版 AI 示意图保留在仓库 <code>media/</code> 并标注「AI 生成」。</p>
+    <div class="footer-links">
+      <a href="https://github.com/wulinjun007/chat-05-game-ui-component-system" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="LICENSE">MIT License</a>
+      <a href="report.html">完整报告</a>
+      <a href="verify.md">验证记录</a>
+    </div>
+  </div>
+</footer>
+
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.5 10.2c0-1.2 1.1-1.8 2.5-1.8s2.5.7 2.5 1.7c0 2.6-5 1.4-5 4 0 1 1.1 1.7 2.5 1.7s2.5-.6 2.5-1.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 4.5L19 3l-1.5 4.5-8.2 8.2M5 19l3.2-3.2M8.2 15.8l-1-1M4 20l2-2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-2.8 8-7 10-4.2-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13H11l-1 9L19.5 11H13z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1112 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 9v5M12 17.2v.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.2M4 12h.2M4 18h.2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h11l-2 3.5L16 12H5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1.5 12h-17z"/><path d="M9 8V6a3 3 0 016 0v2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-5.5-2.5M15 21v-3.2c0-.9.1-1.3-.4-1.8 2.8-.3 5.7-1.4 5.7-6.3a4.9 4.9 0 00-1.3-3.4 4.5 4.5 0 00-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 00-6.3 0C6.7 2.7 5.6 3 5.6 3a4.5 4.5 0 00-.1 3.3A4.9 4.9 0 004.2 9.7c0 4.9 2.9 6 5.7 6.3-.4.4-.5.9-.5 1.5V21"/></symbol>
+</svg>
+
+<script id="verified-data" type="application/json">{"queried":"2026-12-17 14:24 上海时间","via":"cursor-github 连接器 getRepository/listCommits（串行、间隔≥1.1s）；NOASSERTION 另读 LICENSE 原文","weights":{"适配":40,"协同":30,"追踪恢复":20,"维护许可":10},"note":"分数为执行者判断（推断）","repos":[{"rank":1,"full":"style-dictionary/style-dictionary","fit":36,"collab":24,"trace":14,"maint":10,"score":84,"status":"实测通过","use":"设计变量单一来源 → CSS/JS/JSON/移动端多端产物","note":"t1：17 个变量构建成 CSS/ES6/扁平 JSON，间距全为偶数","stars":4946,"lic":"Apache-2.0","sha":"539ed7f","date":"2026-12-16 20:28","desc":"A build system for creating cross-platform styles."},{"rank":2,"full":"statelyai/xstate","fit":33,"collab":22,"trace":18,"maint":10,"score":83,"status":"实测通过","use":"把状态互斥写成状态机，非法组合在结构上就到不了","note":"t2：正常/超时/人工退回三路径与防连点全部按预期","stars":30661,"lic":"MIT","sha":"3d47cfc","date":"2026-12-16 09:12","desc":"State machines, statecharts, and actors for complex logic"},{"rank":3,"full":"tryggvigy/pseudo-localization","fit":36,"collab":22,"trace":14,"maint":8,"score":80,"status":"实测通过","use":"伪本地化快速暴露文案膨胀和硬编码","note":"t3：英文串膨胀最高 1.4 倍；发现中文源串不会被处理","stars":141,"lic":"MIT","sha":"5f87b7d","date":"2026-09-25 04:47","desc":"Dynamic pseudo-localization in the browser and nodejs"},{"rank":4,"full":"chakra-ui/zag","fit":30,"collab":22,"trace":17,"maint":10,"score":79,"status":"源码或文档可见","use":"框架无关的组件状态机，可借其 checkbox/tabs 状态定义","note":"未试跑（Top3 之外）","stars":5318,"lic":"MIT","sha":"72e6b0d","date":"2026-12-16 00:16","desc":"Build your design system in React, Solid, Vue, Svelte or Vanilla. Powered by finite state machines"},{"rank":5,"full":"tokens-studio/figma-plugin","fit":32,"collab":26,"trace":10,"maint":10,"score":78,"status":"源码或文档可见","use":"Figma 内维护 token 并同步 Git，设计侧入口","note":"需要 Figma 账号，未试跑","stars":1639,"lic":"MIT","sha":"91e9d6c","date":"2026-12-14 15:55","desc":"Official repository of the plugin 'Tokens Studio for Figma' (Figma Tokens)"},{"rank":6,"full":"storybookjs/storybook","fit":28,"collab":24,"trace":15,"maint":10,"score":77,"status":"官方演示可见","use":"组件 × 状态的可视目录，适合做交付样板","note":"体量大，未在本次试跑","stars":91973,"lic":"MIT","sha":"046e175","date":"2026-12-16 23:48","desc":"Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation"},{"rank":7,"full":"microsoft/playwright","fit":26,"collab":20,"trace":20,"maint":10,"score":76,"status":"实测通过","use":"截图对比做状态矩阵视觉回归","note":"本站 20 项 UI 测试与截图均用 npm playwright 1.59 跑通（见 #verify）","stars":102705,"lic":"Apache-2.0","sha":"d4b2d94","date":"2026-12-17 09:43","desc":"Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with "},{"rank":8,"full":"i18next/i18next","fit":28,"collab":22,"trace":15,"maint":10,"score":75,"status":"源码或文档可见","use":"运行时多语言与复数、插值","note":"未试跑","stars":8673,"lic":"MIT","sha":"cd57779","date":"2026-12-15 23:28","desc":"Your site or app in more languages. Every text in a plain file in your repo."},{"rank":9,"full":"adobe/react-spectrum","fit":28,"collab":20,"trace":16,"maint":10,"score":74,"status":"官方演示可见","use":"React Aria 的焦点、键盘、无障碍行为可参考","note":"未试跑","stars":16143,"lic":"Apache-2.0","sha":"1f14b1a","date":"2026-12-17 11:13","desc":"A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences."},{"rank":10,"full":"mikke89/RmlUi","fit":30,"collab":18,"trace":14,"maint":10,"score":72,"status":"源码或文档可见","use":"游戏内 HTML/CSS 式 UI 库，可落地到 C++ 引擎","note":"需 C++ 构建，未试跑","stars":4742,"lic":"MIT","sha":"8f77290","date":"2026-12-13 07:55","desc":"RmlUi - The HTML/CSS User Interface library evolved"},{"rank":11,"full":"radix-ui/primitives","fit":26,"collab":20,"trace":15,"maint":10,"score":71,"status":"官方演示可见","use":"无样式可访问组件，状态用 data-state 暴露","note":"未试跑","stars":19818,"lic":"MIT","sha":"3c6720f","date":"2026-12-17 05:56","desc":"Radix Primitives is an open-source UI component library for building high-quality, accessible design systems a"},{"rank":12,"full":"design-tokens/community-group","fit":30,"collab":24,"trace":8,"maint":8,"score":70,"status":"源码或文档可见","use":"DTCG token 格式（$type/$value），本站 tokens.json 按此写","note":"许可为 W3C 软件与文档许可（GitHub 显示 NOASSERTION，已读 LICENSE.md）","stars":2207,"lic":"W3C 软件与文档许可","sha":"882ebd6","date":"2026-09-09 07:13","desc":"This is the official DTCG repository for the design tokens site and specification."},{"rank":13,"full":"ocornut/imgui","fit":22,"collab":14,"trace":14,"maint":10,"score":60,"status":"源码或文档可见","use":"即时模式 UI，适合调试工具而非玩家界面","note":"未试跑","stars":77512,"lic":"MIT","sha":"8dde375","date":"2026-12-17 03:35","desc":"Dear ImGui: Bloat-free Graphical User interface for C++ with minimal dependencies"}]}</script>
+<script src="lib/rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
