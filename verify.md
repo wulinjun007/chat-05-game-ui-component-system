@@ -12,7 +12,7 @@
 | 响应式 | 六档无横向滚动 | 1440 / 1280 / 1024 / 768 / 390 / 360 px 截图与 `scrollWidth <= innerWidth` 检查 |
 | 减少动态效果 | 通过 | `prefers-reduced-motion: reduce` 下内容全部可见、无位移动画、加载环静止 |
 | 运行环境 | 无第三方请求 | 首页与报告页均只请求同源脚本、样式与本地资源；无控制台错误 |
-| 部署 | main `aa84791` · gh-pages `aa84791` | GitHub Pages 状态 `built`，从 `gh-pages` 发布（含 `.nojekyll`） |
+| 部署 | main 与 gh-pages 同步 | 改版提交 `aa84791`，验证记录提交 `5ff8d0c`；Pages 状态 `built`，从 `gh-pages` 发布（含 `.nojekyll`） |
 
 ### 线上资源
 
