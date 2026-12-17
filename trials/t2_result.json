@@ -1,0 +1,30 @@
+{
+  "tool": "xstate",
+  "normal": [
+    "claimable",
+    "loading",
+    "owned"
+  ],
+  "timeout": [
+    "claimable",
+    "loading",
+    "error",
+    "loading",
+    "owned"
+  ],
+  "returned": [
+    "claimable",
+    "loading",
+    "reviewReturned",
+    "claimable",
+    "loading",
+    "owned"
+  ],
+  "illegal": [
+    "claimable",
+    "claimable",
+    "loading",
+    "loading"
+  ],
+  "pass": true
+}

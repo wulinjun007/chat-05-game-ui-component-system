@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蓝晒组件图纸 · 游戏交互组件体系 | 对话 05</title>
+<meta name="description" content="30 个游戏高频组件、9 种状态、11 条组合规则，在线校验状态组合并生成验收用例。原创，MIT。">
+<link rel="stylesheet" href="styles.css"></head>
+<body><div class="sheet">
+<header class="titleblock">
+<div><b>游戏交互组件体系 · 蓝晒组件图纸</b>对话 05 · 1280×720 基准 · 偶数间距</div>
+<div>图号<b>CH-05</b></div><div>比例<b>1 : 1 @1280</b></div><div>出图<b>{{DATE}}</b></div>
+</header>
+<nav class="toc"><a href="#tool">校验台</a><a href="#repos">仓库卡</a><a href="#doc">完整报告</a><a href="#verify">验证</a><a href="https://github.com/wulinjun007/chat-05-game-ui-component-system">源码</a></nav>
+<div class="hero">
+<figure><img src="media/hero-ai.svg" alt="蓝晒纸上的游戏组件线稿（AI 生成）" width="1400" height="788"><span class="tape" style="left:16px;bottom:16px">AI 生成 · 示意图</span></figure>
+<div class="copy">
+<h1>组件不难画，<em>状态组合</em>才难。</h1>
+<p>加载能不能叠不可用？已拥有和可领取同时为真算谁的？德语长三成按钮会不会炸？这套图纸把 30 个游戏高频组件的状态规则写成了能跑的代码，下面的校验台就是它。</p>
+<p style="font-size:14px">全部原创，不含任何公司内部组件或未授权素材。规则与代码 MIT 许可。</p>
+<div class="dims"><div><b>30</b>高频组件</div><div><b>9</b>状态</div><div><b>11</b>组合规则</div></div>
+</div></div>
+
+<section class="block" id="tool">
+<h2 class="sec">状态组合校验台 <small>选组件 → 勾状态 → 看拦截与验收用例</small></h2>
+<div class="bench">
+<div class="pane">
+<h3>输入</h3>
+<label class="f" for="c-comp">组件</label><select id="c-comp"></select>
+<label class="f">同时出现的状态（划线 = 该组件不支持）</label><div class="states" id="c-states"></div>
+<label class="f" for="c-lang">语言（长度按膨胀系数估算，建议值）</label>
+<select id="c-lang"><option value="zh">中文</option><option value="en">English</option><option value="de">Deutsch ×1.35</option><option value="ar">العربية ×1.25 · RTL</option><option value="pseudo">伪本地化 ×1.4</option></select>
+<label class="f" for="c-label">按钮 / 标题文案（选外语时填英文源串，虚线框 = 译文预计多出的长度）</label><input type="text" id="c-label" maxlength="80">
+<label class="f" for="c-deadline">限时截止（服务器时间）</label>
+<select id="c-deadline"><option value="future">2 小时 15 分后</option><option value="none">未提供</option><option value="past">已过期</option></select>
+<div class="btns"><button data-preset="reward-card:owned,claimable">试：已拥有+可领取</button><button data-preset="btn-primary:loading,disabled">试：加载+不可用</button><button data-preset="item-slot:claimable,limited,selected,redDot">试：四层叠加</button><button id="c-reset">清空</button></div>
+</div>
+<div class="pane">
+<h3>1280×720 预览（组件放大 2× 查看）</h3>
+<div class="stage-wrap"><div class="ruler"><span>0</span><span>640</span><span>1280</span></div><div class="stage" id="c-stage"></div><div class="ruler"><span id="c-meta"></span></div></div>
+<div class="mini">
+<div><h3>偶数间距检查</h3><input type="text" id="c-sp" value="8, 16, 24, 30, 48"><div class="sp-row" id="c-sp-out"></div></div>
+<div><h3>设计变量（Style Dictionary 实际构建产物）</h3><pre class="tok">{{TOKENS_CSS}}</pre></div>
+</div>
+</div>
+<div class="pane">
+<h3>判定</h3>
+<div id="c-verdict" class="verdict">—</div>
+<ul class="iss" id="c-iss"></ul>
+<h3>自动生成的验收用例</h3>
+<ol class="ac" id="c-ac"></ol>
+<div class="btns"><button id="c-copy">复制用例</button><button id="c-json">导出组件 JSON</button></div>
+</div>
+</div>
+</section>
+
+<section class="block" id="repos">
+<h2 class="sec">仓库卡 <small>{{NREPO}} 个真实仓库 · 2026-12-17 14:24 上海时间核验 · 分数为推断</small></h2>
+<div class="repos">{{REPO_FIGS}}</div>
+<figure style="margin:24px 0 0;border:1px solid var(--line)"><img src="media/sketch-ai.svg" alt="奖励领取流程手绘草图（AI 生成）" style="display:block;width:100%" width="1000" height="750"><figcaption style="font:12px var(--mono);color:var(--dim);padding:6px 8px">AI 生成 · 奖励领取流程草图示意。真实规则以上方校验台与 media/branches.svg 为准。</figcaption></figure>
+</section>
+
+<article class="doc" id="doc">{{DOC}}</article>
+<footer><span>原创 · MIT · 插图标「AI 生成」</span><span>出图 {{DATE}} 上海时间</span><span><a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a></span></footer>
+</div>
+<script src="lib/rules.js"></script><script src="app.js"></script>
+</body></html>

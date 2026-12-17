@@ -1,0 +1,78 @@
+{
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": "#0F1C2E"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#2EC4F0"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#F5A623"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "#3DDC97"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "#E74C3C"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#EEF3F8"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#8A9BB0"
+    }
+  },
+  "space": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "48px"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "12px"
+    }
+  },
+  "font": {
+    "title": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "12px"
+    }
+  }
+}
