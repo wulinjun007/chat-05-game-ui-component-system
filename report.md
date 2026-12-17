@@ -279,7 +279,7 @@ node t1_style_dictionary.mjs && node t2_xstate.mjs && node t3_pseudo.mjs
 | Top3 试跑 t1（style-dictionary） | 实测通过 | trials/t1_result.json |
 | Top3 试跑 t2（xstate） | 实测通过 | trials/t2_result.json |
 | Top3 试跑 t3（pseudo-localization） | 实测通过 | trials/t3_result.json |
-| 部署 | main fdfee7d · gh-pages fdfee7d（首版；本节更新为第二次提交，哈希见 git log）（Pages 只从 gh-pages 提供，含 .nojekyll） | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
+| 部署 | main aa84791 · gh-pages aa84791（2026-12-17 改版提交；Pages 状态 built，从 gh-pages 发布，含 .nojekyll） | git push；线上复测 24/24、资源 200 见 verify.md |
 
 ### curl HEAD
 
